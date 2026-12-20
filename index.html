@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Peserta FASI — Festival Anak Sholeh Indonesia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+          },
+          colors: {
+            zamrud: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            emas: {
+              100: '#fef3c7',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            krem: {
+              50: '#fffdf7',
+              100: '#fdf8ea',
+              200: '#f8efd6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Pola ornamen geometris Islami halus untuk latar belakang */
+    .islamic-pattern {
+      background-color: #fffdf7;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(5, 150, 105, 0.12) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23047857' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 4 L42 22 L60 32 L42 42 L32 60 L22 42 L4 32 L22 22 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Efek timbul lembut khas kartu dan tombol ramah anak */
+    .card-fasi {
+      box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.10), 0 4px 10px -2px rgba(217, 119, 6, 0.08);
+    }
+
+    .btn-primary-fasi {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 4px 0 #064e3b;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-primary-fasi:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+    .btn-primary-fasi:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #064e3b;
+    }
+
+    .btn-gold-fasi {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      box-shadow: 0 4px 0 #92400e;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold-fasi:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-gold-fasi:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #92400e;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="islamic-pattern min-h-screen text-slate-800 antialiased selection:bg-emas-300 selection:text-zamrud-900">
+  <!-- Wadah utama mobile-first (maksimal lebar HP/tablet ringkas agar nyaman di satu tangan) -->
+  <div class="mx-auto flex min-h-screen w-full max-w-md flex-col justify-between px-4 py-4 sm:py-6">
+
+    <!-- Bagian Atas: Header Khas FASI & TKA/TPA -->
+    <header class="mb-3">
+      <div class="relative overflow-hidden rounded-3xl border-2 border-emas-400/70 bg-gradient-to-br from-zamrud-800 via-zamrud-700 to-zamrud-900 px-4 py-3.5 text-white card-fasi">
+        <!-- Hiasan sudut bintang Islami -->
+        <svg class="pointer-events-none -right-3 -top-3 absolute h-20 w-20 text-emas-400/20" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <path d="M50 0 L63 37 L100 50 L63 63 L50 100 L37 63 L0 50 L37 37 Z" />
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <!-- Lencana / Emblem FASI -->
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-emas-300 bg-zamrud-900/70 text-emas-300 shadow-inner">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                <path d="M19 3v4" />
+                <path d="M21 5h-4" />
+              </svg>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1 rounded-full bg-emas-400/20 px-2 py-0.5 text-[11px] font-bold tracking-wide text-emas-300">
+                <span>✦ FASI • TKA / TPA</span>
+              </div>
+              <h1 class="font-display text-lg font-bold leading-tight tracking-tight text-white">
+                Kuis Anak Sholeh
+              </h1>
+            </div>
+          </div>
+
+          <!-- Salam pembuka singkat -->
+          <span class="rounded-2xl bg-white/10 px-2.5 py-1 text-right text-[11px] font-semibold leading-snug text-krem-100 backdrop-blur-xs">
+            Assalamu'alaikum<br />
+            <span class="text-emas-300">Wr. Wb.</span>
+          </span>
+        </div>
+
+        <!-- Input nama panggilan opsional yang ringan tanpa menghalangi mulai kuis -->
+        <div class="relative z-10 mt-3 flex items-center gap-2 rounded-2xl bg-zamrud-950/35 px-3 py-1.5 border border-emas-400/30">
+          <label for="nama-peserta" class="shrink-0 text-xs font-semibold text-emas-200">
+            Nama Peserta:
+          </label>
+          <input
+            id="nama-peserta"
+            type="text"
+            maxlength="24"
+            placeholder="Tulis nama panggilan (opsional)"
+            autocomplete="off"
+            class="w-full bg-transparent text-xs font-semibold text-white placeholder-emerald-200/60 focus:outline-none"
+          />
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama: Langsung Soal (1-3) atau Halaman Nilai Akhir -->
+    <main id="app-container" class="flex-1 flex flex-col">
+      <!-- Dirender secara dinamis oleh JavaScript -->
+    </main>
+
+    <!-- Footer Ramah Anak Sholeh -->
+    <footer class="mt-4 text-center">
+      <p class="text-xs font-medium text-zamrud-800/80">
+        Festival Anak Sholeh Indonesia • Semangat Mengaji &amp; Berprestasi 🌟
+      </p>
+    </footer>
+  </div>
+
+  <!-- Kotak pesan notifikasi non-alert untuk validasi atau info -->
+  <div
+    id="toast-box"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed inset-x-0 bottom-5 z-50 mx-auto hidden max-w-xs px-4"
+  >
+    <div class="rounded-2xl border-2 border-emas-400 bg-zamrud-900 px-4 py-2.5 text-center text-xs font-bold text-krem-50 shadow-lg">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Data 3 soal pilihan ganda (A, B, C, D) bertema FASI / keislaman dasar anak sholeh.
+     * Setiap soal dilengkapi kategori lomba/materi khas FASI dan pembahasan singkat.
+     */
+    const SOAL_FASI = [
+      {
+        id: 1,
+        kategori: "Rukun Islam & Ibadah",
+        pertanyaan: "Berapa jumlah rukun Islam yang wajib diketahui dan diamalkan oleh setiap muslim?",
+        opsi: {
+          A: "3 Rukun",
+          B: "4 Rukun",
+          C: "5 Rukun",
+          D: "6 Rukun"
+        },
+        jawabanBenar: "C",
+        pembahasan: "Rukun Islam ada 5: Syahadat, Shalat, Zakat, Puasa Ramadhan, dan Haji bagi yang mampu."
+      },
+      {
+        id: 2,
+        kategori: "Adab & Akhlak Mulia",
+        pertanyaan: "Ketika bertemu guru ngaji atau teman di TPA, ucapan salam yang diajarkan Islam adalah...",
+        opsi: {
+          A: "Assalamu'alaikum warahmatullahi wabarakatuh",
+          B: "Alhamdulillahirobbil 'alamin",
+          C: "Subhanallah wa bihamdihi",
+          D: "Astagfirullahal 'azim"
+        },
+        jawabanBenar: "A",
+        pembahasan: "Mengucapkan salam 'Assalamu'alaikum' adalah doa keselamatan dan tanda kasih sayang sesama muslim."
+      },
+      {
+        id: 3,
+        kategori: "Al-Qur'an & Surah Pendek",
+        pertanyaan: "Surah pendek dalam Al-Qur'an yang artinya 'Keesaan Allah' dan sering dibaca saat shalat adalah...",
+        opsi: {
+          A: "Al-Falaq",
+          B: "Al-Ikhlas",
+          C: "An-Nas",
+          D: "Al-Lahab"
+        },
+        jawabanBenar: "B",
+        pembahasan: "Surah Al-Ikhlas menegaskan bahwa Allah SWT itu Maha Esa dan tempat bergantung segala sesuatu."
+      }
+    ];
+
+    // State aplikasi kuis
+    const state = {
+      indeksSoal: 0, // 0, 1, atau 2
+      jawabanUser: {}, // contoh: { 1: 'C', 2: 'A', 3: null }
+      namaPeserta: "",
+      selesai: false,
+      tampilkanRincian: false
+    };
+
+    const appContainer = document.getElementById("app-container");
+    const namaPesertaInput = document.getElementById("nama-peserta");
+    const toastBox = document.getElementById("toast-box");
+    const toastMessage = document.getElementById("toast-message");
+    let toastTimeout = null;
+
+    /**
+     * Menampilkan pesan singkat di bagian bawah layar tanpa menggunakan alert().
+     */
+    function tampilkanPesan(teks) {
+      try {
+        toastMessage.textContent = teks;
+        toastBox.classList.remove("hidden");
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBox.classList.add("hidden");
+        }, 2200);
+      } catch (err) {
+        console.error("Gagal menampilkan pesan:", err);
+      }
+    }
+
+    /**
+     * Menghindari karakter berbahaya saat menyisipkan teks ke HTML.
+     */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * Merender halaman soal aktif (Soal 1/3, 2/3, atau 3/3).
+     */
+    function renderSoal() {
+      const soal = SOAL_FASI[state.indeksSoal];
+      const nomorTampil = state.indeksSoal + 1;
+      const totalSoal = SOAL_FASI.length;
+      const persentaseProgres = Math.round((nomorTampil / totalSoal) * 100);
+      const pilihanSaatIni = state.jawabanUser[soal.id] || null;
+      const jumlahTerjawab = Object.values(state.jawabanUser).filter(Boolean).length;
+
+      const hurufOpsi = ["A", "B", "C", "D"];
+      const opsiHTML = hurufOpsi
+        .map((huruf) => {
+          const terpilih = pilihanSaatIni === huruf;
+          const kelasTombol = terpilih
+            ? "border-zamrud-700 bg-zamrud-50 ring-2 ring-emas-400 text-zamrud-900 shadow-sm"
+            : "border-zamrud-200 bg-white hover:border-zamrud-500 hover:bg-krem-50 text-slate-800";
+
+          const kelasBadge = terpilih
+            ? "bg-gradient-to-br from-emas-400 to-emas-600 text-zamrud-950 border-emas-300"
+            : "bg-zamrud-100 text-zamrud-800 border-zamrud-200";
+
+          return `
+            <button
+              type="button"
+              data-opsi="${huruf}"
+              aria-pressed="${terpilih}"
+              class="opsi-btn flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all duration-150 active:scale-[0.99] ${kelasTombol}"
+            >
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-base font-extrabold ${kelasBadge}">
+                ${huruf}
+              </span>
+              <span class="flex-1 text-sm sm:text-[15px] font-bold leading-snug">
+                ${escapeHTML(soal.opsi[huruf])}
+              </span>
+              ${
+                terpilih
+                  ? `<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zamrud-700 text-xs font-bold text-emas-300" aria-hidden="true">✓</span>`
+                  : `<span class="h-6 w-6 shrink-0 rounded-full border border-slate-200" aria-hidden="true"></span>`
+              }
+            </button>
+          `;
+        })
+        .join("");
+
+      const adalahSoalTerakhir = state.indeksSoal === totalSoal - 1;
+
+      appContainer.innerHTML = `
+        <section class="animate-fade-up flex flex-1 flex-col justify-between rounded-3xl border-2 border-zamrud-200/90 bg-white/95 p-4 sm:p-5 card-fasi">
+          <div>
+            <!-- Indikator Progres Soal 1/3, 2/3, 3/3 -->
+            <div class="mb-3">
+              <div class="mb-1.5 flex items-center justify-between text-xs font-extrabold">
+                <span class="rounded-full bg-zamrud-100 px-3 py-1 text-zamrud-800">
+                  Soal ${nomorTampil} / ${totalSoal}
+                </span>
+                <span class="rounded-full bg-emas-100 px-2.5 py-1 text-emas-600">
+                  ${escapeHTML(soal.kategori)}
+                </span>
+              </div>
+              <div class="h-2.5 w-full overflow-hidden rounded-full bg-krem-200 p-0.5">
+                <div
+                  class="h-full rounded-full bg-gradient-to-r from-zamrud-600 via-zamrud-500 to-emas-400 transition-all duration-300"
+                  style="width: ${persentaseProgres}%"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Teks Pertanyaan -->
+            <div class="mb-4 rounded-2xl border border-emas-300/70 bg-krem-50 p-3.5">
+              <p class="text-[15px] sm:text-base font-bold leading-relaxed text-zamrud-950">
+                ${nomorTampil}. ${escapeHTML(soal.pertanyaan)}
+              </p>
+            </div>
+
+            <!-- Pilihan Jawaban A, B, C, D -->
+            <div class="space-y-2.5" role="group" aria-label="Pilihan jawaban A sampai D">
+              ${opsiHTML}
+            </div>
+          </div>
+
+          <!-- Navigasi Sebelumnya / Selanjutnya / Selesai -->
+          <div class="mt-5 pt-2">
+            <div class="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold text-slate-500">
+              <span>Terjawab: <strong class="text-zamrud-700">${jumlahTerjawab} dari ${totalSoal}</strong></span>
+              <span>${pilihanSaatIni ? `Pilihanmu: <strong class="text-zamrud-800">${pilihanSaatIni}</strong>` : "Pilih salah satu jawaban"}</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                id="btn-sebelumnya"
+                ${state.indeksSoal === 0 ? "disabled" : ""}
+                class="flex-1 rounded-2xl border-2 border-zamrud-300 bg-krem-50 px-3 py-3 text-sm font-extrabold text-zamrud-800 transition hover:bg-zamrud-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                ← Sebelumnya
+              </button>
+
+              ${
+                adalahSoalTerakhir
+                  ? `<button
+                      type="button"
+                      id="btn-selesai"
+                      class="btn-gold-fasi flex-[1.35] rounded-2xl px-4 py-3 text-sm font-extrabold text-zamrud-950"
+                    >
+                      Selesai &amp; Lihat Nilai ★
+                    </button>`
+                  : `<button
+                      type="button"
+                      id="btn-selanjutnya"
+                      class="btn-primary-fasi flex-[1.35] rounded-2xl px-4 py-3 text-sm font-extrabold text-white"
+                    >
+                      Selanjutnya →
+                    </button>`
+              }
+            </div>
+          </div>
+        </section>
+      `;
+
+      pasangkanEventSoal(soal.id);
+    }
+
+    /**
+     * Menghubungkan event listener pada tombol pilihan A-D dan navigasi soal.
+     */
+    function pasangkanEventSoal(idSoalAktif) {
+      const tombolOpsi = appContainer.querySelectorAll(".opsi-btn");
+      tombolOpsi.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const hurufDipilih = btn.getAttribute("data-opsi");
+          state.jawabanUser[idSoalAktif] = hurufDipilih;
+          renderSoal();
+        });
+      });
+
+      const btnPrev = document.getElementById("btn-sebelumnya");
+      if (btnPrev) {
+        btnPrev.addEventListener("click", () => {
+          if (state.indeksSoal > 0) {
+            state.indeksSoal -= 1;
+            renderSoal();
+          }
+        });
+      }
+
+      const btnNext = document.getElementById("btn-selanjutnya");
+      if (btnNext) {
+        btnNext.addEventListener("click", () => {
+          if (!state.jawabanUser[idSoalAktif]) {
+            tampilkanPesan("Silakan pilih jawaban A, B, C, atau D dulu ya!");
+            return;
+          }
+          if (state.indeksSoal < SOAL_FASI.length - 1) {
+            state.indeksSoal += 1;
+            renderSoal();
+          }
+        });
+      }
+
+      const btnSelesai = document.getElementById("btn-selesai");
+      if (btnSelesai) {
+        btnSelesai.addEventListener("click", () => {
+          const belumTerjawab = SOAL_FASI.filter((s) => !state.jawabanUser[s.id]);
+          if (belumTerjawab.length > 0) {
+            const nomorKosong = belumTerjawab.map((s) => s.id).join(", ");
+            tampilkanPesan(`Masih ada soal nomor ${nomorKosong} yang belum dijawab!`);
+            return;
+          }
+          state.selesai = true;
+          state.tampilkanRincian = false;
+          renderHasil();
+        });
+      }
+    }
+
+    /**
+     * Menghitung jumlah benar, salah, dan nilai akhir (skala 0 - 100).
+     */
+    function hitungNilai() {
+      let benar = 0;
+      SOAL_FASI.forEach((soal) => {
+        if (state.jawabanUser[soal.id] === soal.jawabanBenar) {
+          benar += 1;
+        }
+      });
+      const salah = SOAL_FASI.length - benar;
+      const skor = Math.round((benar / SOAL_FASI.length) * 100);
+      return { benar, salah, total: SOAL_FASI.length, skor };
+    }
+
+    /**
+     * Menentukan predikat & ucapan penyemangat khas FASI berdasarkan skor.
+     */
+    function getUcapanFASI(skor) {
+      if (skor === 100) {
+        return {
+          salam: "Mumtaz! Barakallahu fiik!",
+          deskripsi: "Masya Allah, seluruh jawabanmu tepat! Teruslah semangat belajar dan berakhlak mulia."
+        };
+      }
+      if (skor >= 60) {
+        return {
+          salam: "Barakallahu fiik! Hebat!",
+          deskripsi: "Alhamdulillah, usahamu sudah bagus sekali. Yuk, cek rincian jawaban jika ingin mengulas lagi!"
+        };
+      }
+      return {
+        salam: "Tetap Semangat! Barakallahu fiik!",
+        deskripsi: "Jangan berkecil hati ya anak sholeh. Setiap latihan adalah ilmu baru yang bermanfaat."
+      };
+    }
+
+    /**
+     * Membuat potongan HTML rincian jawaban per soal saat tombol rincian diaktifkan.
+     */
+    function buatRincianHTML() {
+      return SOAL_FASI.map((soal, idx) => {
+        const jawabanKamu = state.jawabanUser[soal.id] || "-";
+        const isBenar = jawabanKamu === soal.jawabanBenar;
+
+        return `
+          <div class="rounded-2xl border ${
+            isBenar
+              ? "border-emerald-300 bg-emerald-50/70"
+              : "border-amber-300 bg-amber-50/70"
+          } p-3">
+            <div class="mb-1 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-zamrud-900">
+                Soal ${idx + 1}: ${escapeHTML(soal.kategori)}
+              </span>
+              <span class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                isBenar
+                  ? "bg-emerald-600 text-white"
+                  : "bg-amber-500 text-white"
+              }">
+                ${isBenar ? "✓ Benar" : "✗ Kurang Tepat"}
+              </span>
+            </div>
+            <p class="text-xs font-bold text-slate-800">${escapeHTML(soal.pertanyaan)}</p>
+            <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold">
+              <span class="text-slate-700">Jawabanmu: <strong>${escapeHTML(jawabanKamu)}</strong></span>
+              <span class="text-zamrud-800">Kunci: <strong>${escapeHTML(soal.jawabanBenar)} (${escapeHTML(soal.opsi[soal.jawabanBenar])})</strong></span>
+            </div>
+            <p class="mt-1.5 rounded-xl bg-white/80 p-2 text-[11px] leading-relaxed text-slate-600">
+              ${escapeHTML(soal.pembahasan)}
+            </p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Merender halaman akhir Nilai (Skor) yang bersih, dengan rincian tersembunyi di balik tombol toggle.
+     */
+    function renderHasil() {
+      const { benar, salah, total, skor } = hitungNilai();
+      const ucapan = getUcapanFASI(skor);
+      const namaPesertaTampil = (namaPesertaInput && namaPesertaInput.value.trim()) || "Peserta FASI";
+
+      appContainer.innerHTML = `
+        <section class="animate-fade-up flex flex-1 flex-col justify-between rounded-3xl border-2 border-emas-400/80 bg-white/95 p-4 sm:p-5 card-fasi">
+          <div>
+            <!-- Kartu Skor Utama -->
+            <div class="rounded-2xl bg-gradient-to-br from-zamrud-800 via-zamrud-700 to-zamrud-900 p-4 text-center text-white shadow-sm">
+              <div class="flex flex-wrap items-center justify-center gap-1.5">
+                <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-krem-50">
+                  Hasil Kuis • ${escapeHTML(namaPesertaTampil)}
+                </span>
+              </div>
+
+              <div class="my-2 flex items-baseline justify-center gap-1">
+                <span class="font-display text-5xl font-extrabold text-emas-300">${skor}</span>
+                <span class="text-sm font-bold text-emerald-100">/ 100</span>
+              </div>
+
+              <div class="mt-1 flex items-center justify-center gap-2 text-xs font-bold">
+                <span class="rounded-full bg-emerald-500/25 px-3 py-0.5 text-emerald-200 border border-emerald-300/30">
+                  ✓ Benar: ${benar}/${total}
+                </span>
+                <span class="rounded-full bg-amber-500/25 px-3 py-0.5 text-amber-200 border border-amber-300/30">
+                  ✗ Salah: ${salah}/${total}
+                </span>
+              </div>
+
+              <div class="mt-3 rounded-2xl bg-zamrud-950/35 px-3 py-2 text-left border border-emas-400/25">
+                <p class="font-display text-sm font-bold text-emas-300">${escapeHTML(ucapan.salam)}</p>
+                <p class="mt-0.5 text-xs leading-relaxed text-emerald-50">${escapeHTML(ucapan.deskripsi)}</p>
+              </div>
+            </div>
+
+            <!-- Tombol Toggle Rincian Jawaban (Tersembunyi secara default) -->
+            <div class="mt-4">
+              <button
+                type="button"
+                id="btn-toggle-rincian"
+                aria-expanded="${state.tampilkanRincian}"
+                class="flex w-full items-center justify-between rounded-2xl border-2 border-zamrud-200 bg-krem-50 px-4 py-3 text-xs sm:text-sm font-extrabold text-zamrud-900 transition hover:border-zamrud-400 hover:bg-zamrud-50/70"
+              >
+                <span>${state.tampilkanRincian ? "Sembunyikan Rincian Jawaban" : "Lihat Rincian Jawaban"}</span>
+                <span class="rounded-xl bg-zamrud-100 px-2 py-0.5 text-xs font-extrabold text-zamrud-800">
+                  ${state.tampilkanRincian ? "▲ Tutup" : "▼ Buka"}
+                </span>
+              </button>
+
+              ${
+                state.tampilkanRincian
+                  ? `<div id="panel-rincian" class="animate-fade-up mt-3 space-y-2.5">${buatRincianHTML()}</div>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          <!-- Tombol Ulangi Kuis -->
+          <div class="mt-5 pt-1">
+            <button
+              type="button"
+              id="btn-ulangi"
+              class="btn-primary-fasi w-full rounded-2xl px-4 py-3.5 text-sm font-extrabold text-white"
+            >
+              ↻ Ulangi Kuis
+            </button>
+          </div>
+        </section>
+      `;
+
+      const btnToggleRincian = document.getElementById("btn-toggle-rincian");
+      if (btnToggleRincian) {
+        btnToggleRincian.addEventListener("click", () => {
+          state.tampilkanRincian = !state.tampilkanRincian;
+          renderHasil();
+        });
+      }
+
+      const btnUlangi = document.getElementById("btn-ulangi");
+      if (btnUlangi) {
+        btnUlangi.addEventListener("click", () => {
+          state.indeksSoal = 0;
+          state.jawabanUser = {};
+          state.selesai = false;
+          state.tampilkanRincian = false;
+          renderSoal();
+          tampilkanPesan("Bismillah, selamat mengerjakan kuis lagi!");
+        });
+      }
+    }
+
+    // Inisialisasi aplikasi langsung ke Soal 1 tanpa halaman login
+    try {
+      renderSoal();
+    } catch (error) {
+      console.error("Kesalahan saat memuat kuis:", error);
+      appContainer.innerHTML = `
+        <div class="rounded-2xl border border-red-200 bg-red-50 p-4 text-center text-sm font-bold text-red-700">
+          Maaf, terjadi kendala saat memuat soal. Silakan muat ulang halaman.
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
