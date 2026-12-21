@@ -718,15 +718,13 @@
     </div>
   </div>
 
-  <script>
+ <script>
     const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxL6auRA76G-gWkFB9kwman3QKzx11XwBDa4dpzMTGMBvBfw-V4xM28OjXn4OL4Jwd3DA/exec';
     const STORAGE_URL_KEY = 'fasi13_ngrambe_webapp_url';
-    const STORAGE_LOGGED_TPA_KEY = 'fasi13_logged_in_tpa';
     const POLLING_INTERVAL_MS = 10000;
 
     const appState = {
       webAppUrl: (localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_WEB_APP_URL).trim(),
-      loggedInTpa: localStorage.getItem(STORAGE_LOGGED_TPA_KEY) || '',
       juriPin: '',
       juriAuthorized: false,
       mode: 'peserta',
@@ -957,7 +955,7 @@
       tpaEmptyState.classList.add('hidden');
       filtered.forEach(item => {
         const isSelected = selectedNamaTpa.value === item.namaTpa;
-        const locked = item.sudahLogin || (appState.loggedInTpa && appState.loggedInTpa.toLowerCase() === item.namaTpa.toLowerCase());
+        const locked = Boolean(item.sudahLogin);
         const li = document.createElement('li');
         li.className = `px-4 py-2.5 text-sm flex items-center justify-between transition ${
           locked
@@ -1069,10 +1067,6 @@
         kodeReguInput.focus();
         return;
       }
-      if (appState.loggedInTpa && appState.loggedInTpa.toLowerCase() === namaTpaInput.toLowerCase()) {
-        showLoginError(`Perangkat ini sudah digunakan untuk login ${namaTpaInput} (1 TPA hanya bisa login 1x).`);
-        return;
-      }
 
       setLoginLoading(true);
       try {
@@ -1086,9 +1080,6 @@
         if (!Array.isArray(soalData) || soalData.length === 0) {
           throw new Error('Tab sheet "Soal" masih kosong.');
         }
-
-        localStorage.setItem(STORAGE_LOGGED_TPA_KEY, loginRes.data.namaTpa);
-        appState.loggedInTpa = loginRes.data.namaTpa;
 
         appState.soalList = soalData.map((s, idx) => ({
           id: s.id ?? idx + 1,
@@ -1693,12 +1684,8 @@
           juriPin: appState.juriPin,
           namaTpa: targetTpa
         });
-        if (appState.loggedInTpa && appState.loggedInTpa.toLowerCase() === targetTpa.toLowerCase()) {
-          localStorage.removeItem(STORAGE_LOGGED_TPA_KEY);
-          appState.loggedInTpa = '';
-        }
         await loadPesertaFromSheet(false);
-        showToast(`Status login ${targetTpa} berhasil direset.`);
+        showToast(`Status login ${targetTpa} di Google Sheet berhasil direset.`);
       } catch (err) {
         showToast(`Gagal reset: ${err.message}`);
       }
