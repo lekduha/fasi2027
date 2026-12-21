@@ -727,32 +727,6 @@
     const appState = {
       webAppUrl: (localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_WEB_APP_URL).trim(),
       loggedInTpa: localStorage.getItem(STORAGE_LOGGED_TPA_KEY) || '',
-      // ... properti lainnya tetap sama
-    };
-      function syncConfigButtonAccess() {
-      const canEditConfig = Boolean(appState.juriAuthorized);
-
-      openConfigModalBtn.disabled = !canEditConfig;
-      openConfigModalBtn.setAttribute('aria-disabled', String(!canEditConfig));
-
-      if (canEditConfig) {
-        openConfigModalBtn.classList.remove('opacity-65', 'cursor-not-allowed', 'pointer-events-none');
-        openConfigModalBtn.classList.add('hover:bg-zamrud-800', 'hover:border-emas-300', 'cursor-pointer');
-        openConfigModalBtn.title = 'Ubah URL Google Apps Script Web App (Khusus Juri)';
-      } else {
-        openConfigModalBtn.classList.remove('hover:bg-zamrud-800', 'hover:border-emas-300', 'cursor-pointer');
-        openConfigModalBtn.classList.add('opacity-65', 'cursor-not-allowed');
-        openConfigModalBtn.title = 'Hanya dapat diubah oleh juri setelah login kode akses';
-      }
-    }
-      
-    const STORAGE_URL_KEY = 'fasi13_ngrambe_webapp_url';
-    const STORAGE_LOGGED_TPA_KEY = 'fasi13_logged_in_tpa';
-    const POLLING_INTERVAL_MS = 10000;
-
-    const appState = {
-      webAppUrl: localStorage.getItem(STORAGE_URL_KEY) || '',
-      loggedInTpa: localStorage.getItem(STORAGE_LOGGED_TPA_KEY) || '',
       juriPin: '',
       juriAuthorized: false,
       mode: 'peserta',
@@ -870,6 +844,23 @@
         setConnectionBadge('idle', 'URL Web App Belum Diatur');
       } else {
         missingUrlBanner.classList.add('hidden');
+      }
+    }
+
+    function syncConfigButtonAccess() {
+      const canEditConfig = Boolean(appState.juriAuthorized);
+
+      openConfigModalBtn.disabled = !canEditConfig;
+      openConfigModalBtn.setAttribute('aria-disabled', String(!canEditConfig));
+
+      if (canEditConfig) {
+        openConfigModalBtn.classList.remove('opacity-65', 'cursor-not-allowed', 'pointer-events-none');
+        openConfigModalBtn.classList.add('hover:bg-zamrud-800', 'hover:border-emas-300', 'cursor-pointer');
+        openConfigModalBtn.title = 'Ubah URL Google Apps Script Web App (Khusus Juri)';
+      } else {
+        openConfigModalBtn.classList.remove('hover:bg-zamrud-800', 'hover:border-emas-300', 'cursor-pointer');
+        openConfigModalBtn.classList.add('opacity-65', 'cursor-not-allowed');
+        openConfigModalBtn.title = 'Hanya dapat diubah oleh juri setelah login kode akses';
       }
     }
 
@@ -1061,7 +1052,7 @@
 
       if (!appState.webAppUrl) {
         showLoginError('URL Google Apps Script Web App belum diatur.');
-        configModal.classList.remove('hidden');
+        if (appState.juriAuthorized) openConfigModal();
         return;
       }
 
@@ -1682,7 +1673,7 @@
     lockJuriBtn.addEventListener('click', () => {
       stopJuriPolling();
       appState.juriAuthorized = false;
-        syncConfigButtonAccess();
+      syncConfigButtonAccess();
       appState.juriPin = '';
       appState.hasilList = [];
       juriContentWrapper.classList.add('hidden');
@@ -1767,7 +1758,7 @@
         }
       } catch (err) {
         appState.juriAuthorized = false;
-         syncConfigButtonAccess(); 
+        syncConfigButtonAccess();
         appState.juriPin = '';
         juriContentWrapper.classList.add('hidden');
         juriAuthCard.classList.remove('hidden');
@@ -1836,6 +1827,9 @@
     refreshHasilBtn.addEventListener('click', () => loadHasilFromSheet(true));
 
     function openConfigModal() {
+      if (!appState.juriAuthorized) {
+        return;
+      }
       webAppUrlInput.value = appState.webAppUrl;
       configModal.classList.remove('hidden');
       webAppUrlInput.focus();
@@ -1846,7 +1840,9 @@
     }
 
     openConfigModalBtn.addEventListener('click', openConfigModal);
-    bannerOpenConfigBtn.addEventListener('click', openConfigModal);
+    if (bannerOpenConfigBtn) {
+      bannerOpenConfigBtn.addEventListener('click', openConfigModal);
+    }
     closeConfigModalBtn.addEventListener('click', closeConfigModal);
     configModal.addEventListener('click', (e) => {
       if (e.target === configModal) closeConfigModal();
@@ -1901,10 +1897,9 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-        syncConfigButtonAccess();
-updateMissingUrlBanner();
-loadPesertaFromSheet(false);
-     
+      syncConfigButtonAccess();
+      updateMissingUrlBanner();
+      loadPesertaFromSheet(false);
     });
   </script>
 </body>
