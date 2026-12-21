@@ -719,6 +719,16 @@
   </div>
 
   <script>
+    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_URL_WEB_APP_ANDA/exec';
+    const STORAGE_URL_KEY = 'fasi13_ngrambe_webapp_url';
+    const STORAGE_LOGGED_TPA_KEY = 'fasi13_logged_in_tpa';
+    const POLLING_INTERVAL_MS = 10000;
+
+    const appState = {
+      webAppUrl: (localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_WEB_APP_URL).trim(),
+      loggedInTpa: localStorage.getItem(STORAGE_LOGGED_TPA_KEY) || '',
+      // ... properti lainnya tetap sama
+    };
       function syncConfigButtonAccess() {
       const canEditConfig = Boolean(appState.juriAuthorized);
 
@@ -1859,15 +1869,14 @@
       }
     });
 
-    clearWebAppUrlBtn.addEventListener('click', () => {
-      appState.webAppUrl = '';
-      appState.pesertaList = [];
+    clearWebAppUrlBtn.addEventListener('click', async () => {
+      const fallbackUrl = DEFAULT_WEB_APP_URL.trim();
+      localStorage.removeItem(STORAGE_URL_KEY);
+      appState.webAppUrl = fallbackUrl;
       appState.hasilList = [];
       appState.previousChampion = null;
-      appState.juriAuthorized = false;
-      appState.juriPin = '';
-      localStorage.removeItem(STORAGE_URL_KEY);
-      webAppUrlInput.value = '';
+
+      webAppUrlInput.value = fallbackUrl;
       selectedNamaTpa.value = '';
       tpaSearchInput.value = '';
       renderTpaDropdown('');
@@ -1875,7 +1884,20 @@
       renderPodiumAndTable(false);
       updateMissingUrlBanner();
       closeConfigModal();
-      showToast('URL Web App dihapus.');
+
+      if (fallbackUrl) {
+        showToast('URL dikembalikan ke URL bawaan aplikasi.');
+        await loadPesertaFromSheet(false);
+        if (appState.mode === 'juri' && appState.juriAuthorized) {
+          await loadHasilFromSheet(false);
+        }
+      } else {
+        appState.pesertaList = [];
+        appState.juriAuthorized = false;
+        appState.juriPin = '';
+        syncConfigButtonAccess();
+        showToast('URL Web App dihapus.');
+      }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
