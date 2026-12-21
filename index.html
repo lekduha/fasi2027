@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuis Peserta FASI — Festival Anak Sholeh Indonesia</title>
+  <title>Cerdas Cermat FASI XIII — Kec. Ngrambe Kab. Ngawi 2026/2027</title>
+
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka, Plus Jakarta Sans, & Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
@@ -15,18 +20,23 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             display: ['"Fredoka"', 'sans-serif'],
+            serif: ['"Amiri"', 'serif'],
           },
           colors: {
             zamrud: {
               50: '#ecfdf5',
               100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
               600: '#059669',
               700: '#047857',
               800: '#065f46',
               900: '#064e3b',
+              950: '#022c22',
             },
             emas: {
               100: '#fef3c7',
+              200: '#fde68a',
               300: '#fcd34d',
               400: '#fbbf24',
               500: '#f59e0b',
@@ -42,19 +52,18 @@
       }
     };
   </script>
+
   <style>
-    /* Pola ornamen geometris Islami halus untuk latar belakang */
-    .islamic-pattern {
-      background-color: #fffdf7;
+    .fasi-bg {
+      background-color: #042f24;
       background-image:
-        radial-gradient(circle at 20% 10%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(5, 150, 105, 0.12) 0%, transparent 45%),
-        url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23047857' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 4 L42 22 L60 32 L42 42 L32 60 L22 42 L4 32 L22 22 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M32 4 L42 22 L60 32 L42 42 L32 60 L22 42 L4 32 L22 22 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* Efek timbul lembut khas kartu dan tombol ramah anak */
     .card-fasi {
-      box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.10), 0 4px 10px -2px rgba(217, 119, 6, 0.08);
+      box-shadow: 0 14px 32px -8px rgba(2, 44, 34, 0.35), 0 4px 12px -2px rgba(217, 119, 6, 0.14);
     }
 
     .btn-primary-fasi {
@@ -63,7 +72,7 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
     .btn-primary-fasi:hover:not(:disabled) {
-      filter: brightness(1.05);
+      filter: brightness(1.06);
     }
     .btn-primary-fasi:active:not(:disabled) {
       transform: translateY(3px);
@@ -76,7 +85,7 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
     }
     .btn-gold-fasi:hover:not(:disabled) {
-      filter: brightness(1.04);
+      filter: brightness(1.05);
     }
     .btn-gold-fasi:active:not(:disabled) {
       transform: translateY(3px);
@@ -86,246 +95,1100 @@
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(12px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-
     .animate-fade-up {
       animation: fadeSlideUp 0.28s ease-out forwards;
     }
+
+    @keyframes crownFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .animate-crown {
+      animation: crownFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(251, 191, 36, 0.35), 0 0 60px rgba(217, 119, 6, 0.2); }
+      50% { box-shadow: 0 0 42px rgba(251, 191, 36, 0.65), 0 0 85px rgba(217, 119, 6, 0.38); }
+    }
+    .podium-gold-glow {
+      animation: goldGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes dethroneFall {
+      0% {
+        transform: scale(1) translateY(0) rotate(0deg);
+        opacity: 1;
+        filter: brightness(1);
+      }
+      30% {
+        transform: scale(0.95) translateY(16px) rotate(-4deg);
+        opacity: 0.9;
+        filter: brightness(0.82);
+      }
+      100% {
+        transform: scale(0.8) translateY(135px) rotate(-14deg);
+        opacity: 0;
+        filter: grayscale(0.65) brightness(0.6);
+      }
+    }
+    .animate-dethrone {
+      animation: dethroneFall 0.9s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes crownEnter {
+      0% {
+        transform: scale(0.6) translateY(70px);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.05) translateY(-8px);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+    .animate-crown-enter {
+      animation: crownEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes bannerPop {
+      0% { transform: translate(-50%, -35px) scale(0.85); opacity: 0; }
+      15% { transform: translate(-50%, 0) scale(1.04); opacity: 1; }
+      85% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -25px) scale(0.92); opacity: 0; }
+    }
+    .animate-banner-pop {
+      animation: bannerPop 3.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 8px;
+    }
   </style>
 </head>
-<body class="islamic-pattern min-h-screen text-slate-800 antialiased selection:bg-emas-300 selection:text-zamrud-900">
-  <!-- Wadah utama mobile-first (maksimal lebar HP/tablet ringkas agar nyaman di satu tangan) -->
-  <div class="mx-auto flex min-h-screen w-full max-w-md flex-col justify-between px-4 py-4 sm:py-6">
+<body class="fasi-bg min-h-screen text-slate-800 antialiased selection:bg-emas-300 selection:text-zamrud-950 overflow-x-hidden">
 
-    <!-- Bagian Atas: Header Khas FASI & TKA/TPA -->
-    <header class="mb-3">
-      <div class="relative overflow-hidden rounded-3xl border-2 border-emas-400/70 bg-gradient-to-br from-zamrud-800 via-zamrud-700 to-zamrud-900 px-4 py-3.5 text-white card-fasi">
-        <!-- Hiasan sudut bintang Islami -->
-        <svg class="pointer-events-none -right-3 -top-3 absolute h-20 w-20 text-emas-400/20" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-          <path d="M50 0 L63 37 L100 50 L63 63 L50 100 L37 63 L0 50 L37 37 Z" />
-        </svg>
+  <div class="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-zamrud-500 via-emas-400 to-zamrud-500 z-40"></div>
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-        <div class="relative z-10 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <!-- Lencana / Emblem FASI -->
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-emas-300 bg-zamrud-900/70 text-emas-300 shadow-inner">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                <path d="M19 3v4" />
-                <path d="M21 5h-4" />
-              </svg>
-            </div>
-            <div>
-              <div class="inline-flex items-center gap-1 rounded-full bg-emas-400/20 px-2 py-0.5 text-[11px] font-bold tracking-wide text-emas-300">
-                <span>✦ FASI • TKA / TPA</span>
-              </div>
-              <h1 class="font-display text-lg font-bold leading-tight tracking-tight text-white">
-                Kuis Anak Sholeh
-              </h1>
-            </div>
+  <div id="takeoverBanner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xl">
+    <div class="bg-gradient-to-r from-emas-500 via-emas-300 to-emas-500 text-zamrud-950 px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-white flex items-center justify-center gap-3 text-center">
+      <span class="text-2xl sm:text-3xl">👑</span>
+      <div>
+        <p class="text-[11px] font-black uppercase tracking-widest text-zamrud-900">Juara 1 Diambil Alih!</p>
+        <p id="takeoverBannerText" class="text-sm sm:text-base font-black tracking-tight">-</p>
+      </div>
+      <span class="text-2xl sm:text-3xl">🎉</span>
+    </div>
+  </div>
+
+  <div class="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-between px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- 1. BAR NAVIGASI MODE & PENGATURAN WEB APP -->
+    <header class="mb-5 flex flex-col lg:flex-row items-center justify-between gap-3 rounded-2xl border border-emas-400/35 bg-zamrud-950/80 px-4 py-3 text-white backdrop-blur-xl shadow-xl relative z-30">
+      <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emas-300 bg-zamrud-900 text-emas-300 shadow">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              <path d="M19 3v4" />
+              <path d="M21 5h-4" />
+            </svg>
           </div>
-
-          <!-- Salam pembuka singkat -->
-          <span class="rounded-2xl bg-white/10 px-2.5 py-1 text-right text-[11px] font-semibold leading-snug text-krem-100 backdrop-blur-xs">
-            Assalamu'alaikum<br />
-            <span class="text-emas-300">Wr. Wb.</span>
-          </span>
+          <div>
+            <p class="text-xs font-extrabold tracking-wide text-emas-300 uppercase leading-tight">
+              Cerdas Cermat FASI XIII
+            </p>
+            <p class="text-[11px] text-emerald-100/80 font-medium">
+              Kec. Ngrambe, Kab. Ngawi • 2026/2027
+            </p>
+          </div>
         </div>
+      </div>
 
-        <!-- Input nama panggilan opsional yang ringan tanpa menghalangi mulai kuis -->
-        <div class="relative z-10 mt-3 flex items-center gap-2 rounded-2xl bg-zamrud-950/35 px-3 py-1.5 border border-emas-400/30">
-          <label for="nama-peserta" class="shrink-0 text-xs font-semibold text-emas-200">
-            Nama Peserta:
-          </label>
-          <input
-            id="nama-peserta"
-            type="text"
-            maxlength="24"
-            placeholder="Tulis nama panggilan (opsional)"
-            autocomplete="off"
-            class="w-full bg-transparent text-xs font-semibold text-white placeholder-emerald-200/60 focus:outline-none"
-          />
-        </div>
+      <nav class="flex items-center gap-1.5 rounded-xl bg-zamrud-900/90 p-1 border border-zamrud-700/80 w-full sm:w-auto justify-center">
+        <button
+          id="navPesertaBtn"
+          type="button"
+          class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-gradient-to-r from-emas-400 to-emas-500 text-zamrud-950 shadow cursor-pointer"
+        >
+          <span>📝</span>
+          <span>Login &amp; Kuis Peserta</span>
+        </button>
+        <button
+          id="navJuriBtn"
+          type="button"
+          class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-emerald-100 hover:bg-zamrud-800 cursor-pointer"
+        >
+          <span>🔒</span>
+          <span>Dashboard Juri</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center justify-center lg:justify-end gap-2 w-full lg:w-auto">
+        <button
+          id="openConfigModalBtn"
+          type="button"
+          class="group inline-flex items-center gap-2 rounded-xl border border-emas-400/40 bg-zamrud-900/90 px-3 py-2 text-xs font-bold text-krem-50 hover:bg-zamrud-800 hover:border-emas-300 transition-all cursor-pointer"
+          title="Pengaturan URL Google Apps Script Web App"
+        >
+          <span id="connDot" class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+          <span id="connStatusText">URL Web App Belum Diatur</span>
+          <svg class="h-4 w-4 text-emas-300 group-hover:rotate-45 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
       </div>
     </header>
 
-    <!-- Konten Utama: Langsung Soal (1-3) atau Halaman Nilai Akhir -->
-    <main id="app-container" class="flex-1 flex flex-col">
-      <!-- Dirender secara dinamis oleh JavaScript -->
+    <!-- 2. LOGIN & KUIS PESERTA -->
+    <main id="pesertaSection" class="flex-1 flex flex-col items-center justify-center w-full">
+
+      <div id="missingUrlBanner" class="hidden w-full max-w-xl mb-4 rounded-2xl border-2 border-emas-400 bg-krem-50 p-4 text-zamrud-950 shadow-lg animate-fade-up">
+        <div class="flex items-start gap-3">
+          <span class="text-xl shrink-0">⚠️</span>
+          <div class="flex-1 text-xs sm:text-sm">
+            <p class="font-extrabold text-zamrud-900">URL Google Apps Script Web App Belum Dihubungkan</p>
+            <p class="mt-0.5 text-slate-600 leading-relaxed">
+              Klik tombol di bawah untuk menghubungkan Web App dengan 3 tab sheet (<strong>Peserta</strong>, <strong>Soal</strong>, dan <strong>Hasil</strong>).
+            </p>
+            <button
+              type="button"
+              id="bannerOpenConfigBtn"
+              class="btn-gold-fasi mt-2.5 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold text-zamrud-950 cursor-pointer"
+            >
+              ⚙️ Atur URL Web App Sekarang
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARTU LOGIN PESERTA -->
+      <div id="loginCard" class="w-full max-w-md rounded-3xl border-2 border-emas-400/75 bg-krem-50/95 backdrop-blur-xl overflow-hidden card-fasi animate-fade-up">
+        <div class="relative bg-gradient-to-br from-zamrud-800 via-zamrud-700 to-zamrud-900 px-6 pt-7 pb-6 text-center text-white overflow-hidden">
+          <svg class="pointer-events-none -right-3 -top-3 absolute h-24 w-24 text-emas-400/20" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 0 L63 37 L100 50 L63 63 L50 100 L37 63 L0 50 L37 37 Z" />
+          </svg>
+
+          <p class="font-serif text-emas-300 text-sm tracking-wide mb-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+          <span class="inline-block rounded-full bg-emas-400/20 border border-emas-300/40 px-3 py-0.5 text-[11px] font-bold tracking-wider uppercase text-emas-300">
+            ✦ FASI XIII • TKA / TPA (1 TPA = 1x Login)
+          </span>
+          <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-white">
+            Login Peserta Cerdas Cermat
+          </h1>
+          <p class="mt-1 text-xs text-emerald-100/90 font-medium">
+            Kecamatan Ngrambe, Kabupaten Ngawi • 2026/2027
+          </p>
+        </div>
+
+        <div class="p-6 space-y-4">
+          <div id="loginErrorBox" class="hidden rounded-2xl border border-red-300 bg-red-50 p-3 text-xs font-bold text-red-700 flex items-start gap-2">
+            <span class="text-base leading-none">⛔</span>
+            <span id="loginErrorText"></span>
+          </div>
+
+          <form id="loginForm" class="space-y-4" novalidate>
+            <div class="relative" id="tpaDropdownWrapper">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="tpaSearchInput" class="block text-xs font-extrabold uppercase tracking-wide text-zamrud-900">
+                  Nama TPA / TPQ
+                </label>
+                <button
+                  type="button"
+                  id="reloadPesertaBtn"
+                  class="text-[11px] font-bold text-zamrud-700 hover:text-emas-600 underline cursor-pointer"
+                >
+                  ↻ Muat Ulang Sheet
+                </button>
+              </div>
+
+              <div class="relative">
+                <input
+                  type="text"
+                  id="tpaSearchInput"
+                  autocomplete="off"
+                  placeholder="Ketik atau pilih Nama TPA/TPQ..."
+                  class="w-full rounded-2xl border-2 border-zamrud-200 bg-white pl-4 pr-10 py-3 text-sm font-bold text-zamrud-950 placeholder-slate-400 focus:border-zamrud-600 focus:outline-none focus:ring-2 focus:ring-emas-400/50 transition"
+                />
+                <input type="hidden" id="selectedNamaTpa" />
+                <button
+                  type="button"
+                  id="tpaDropdownBtn"
+                  class="absolute inset-y-0 right-0 pr-3 flex items-center text-zamrud-700 cursor-pointer"
+                  aria-label="Buka daftar TPA/TPQ"
+                >
+                  <svg id="tpaChevron" class="h-5 w-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="tpaDropdownMenu" class="hidden absolute z-30 mt-1.5 w-full rounded-2xl border-2 border-zamrud-200 bg-white shadow-2xl max-h-56 overflow-y-auto custom-scrollbar">
+                <ul id="tpaDropdownUl" class="divide-y divide-slate-100 py-1"></ul>
+                <div id="tpaEmptyState" class="hidden px-4 py-3 text-center text-xs font-semibold text-slate-500">
+                  Data TPA/TPQ tidak ditemukan atau belum dimuat dari sheet Peserta.
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="kodeReguInput" class="block text-xs font-extrabold uppercase tracking-wide text-zamrud-900 mb-1.5">
+                Kode Regu
+              </label>
+              <div class="relative">
+                <input
+                  type="password"
+                  id="kodeReguInput"
+                  autocomplete="off"
+                  placeholder="Masukkan kode regu"
+                  class="w-full rounded-2xl border-2 border-zamrud-200 bg-white pl-4 pr-12 py-3 text-sm font-extrabold uppercase tracking-wider text-zamrud-950 placeholder-slate-400 focus:border-zamrud-600 focus:outline-none focus:ring-2 focus:ring-emas-400/50 transition"
+                />
+                <button
+                  type="button"
+                  id="toggleKodeVisibilityBtn"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zamrud-700 hover:text-zamrud-950 cursor-pointer"
+                  title="Tampilkan / Sembunyikan Kode Regu"
+                >
+                  <svg id="iconEyeOpen" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                  <svg id="iconEyeClosed" class="h-5 w-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="loginSubmitBtn"
+              class="btn-primary-fasi w-full rounded-2xl px-4 py-3.5 text-sm font-extrabold text-white flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span id="loginBtnText">Login Peserta &amp; Mulai Kuis</span>
+              <svg id="loginBtnSpinner" class="hidden h-5 w-5 animate-spin text-emas-300" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- KARTU KUIS & HASIL PESERTA -->
+      <div id="quizWrapper" class="hidden w-full max-w-md flex-col animate-fade-up">
+        <div class="mb-3 overflow-hidden rounded-3xl border-2 border-emas-400/75 bg-gradient-to-br from-zamrud-800 via-zamrud-700 to-zamrud-900 px-4 py-3.5 text-white card-fasi">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="inline-flex items-center gap-1 rounded-full bg-emas-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emas-300">
+                ✦ FASI XIII • TKA / TPA
+              </span>
+              <h2 id="activeTpaTitle" class="mt-1 truncate font-display text-base sm:text-lg font-bold text-white">
+                -
+              </h2>
+              <p class="text-[11px] font-semibold text-emerald-100/90">
+                Kode Regu: <span id="activeKodeBadge" class="rounded bg-zamrud-950/60 px-1.5 py-0.5 font-extrabold text-emas-300">-</span>
+              </p>
+            </div>
+            <button
+              type="button"
+              id="exitPesertaBtn"
+              class="shrink-0 rounded-xl border border-emas-300/40 bg-zamrud-950/45 px-2.5 py-2 text-[11px] font-extrabold text-krem-50 hover:bg-zamrud-950 transition cursor-pointer"
+            >
+              Selesai / Tutup
+            </button>
+          </div>
+        </div>
+
+        <div id="quizDynamicContainer" class="flex-1 flex flex-col"></div>
+      </div>
     </main>
 
-    <!-- Footer Ramah Anak Sholeh -->
-    <footer class="mt-4 text-center">
-      <p class="text-xs font-medium text-zamrud-800/80">
-        Festival Anak Sholeh Indonesia • Semangat Mengaji &amp; Berprestasi 🌟
+    <!-- 3. DASHBOARD JURI (TERKUNCI KODE AKSES) -->
+    <section id="juriSection" class="hidden w-full flex-1 flex-col space-y-5 animate-fade-up">
+
+      <!-- FORM KUNCI AKSES JURI -->
+      <div id="juriAuthCard" class="mx-auto w-full max-w-md rounded-3xl border-2 border-emas-400/80 bg-krem-50/95 p-6 text-zamrud-950 shadow-2xl">
+        <div class="text-center mb-4">
+          <span class="inline-block rounded-full bg-zamrud-100 px-3 py-1 text-xs font-extrabold text-zamrud-800">
+            🔒 Akses Terbatas Juri
+          </span>
+          <h2 class="mt-2 font-display text-xl font-bold text-zamrud-950">
+            Kode Akses Dashboard Juri
+          </h2>
+          <p class="mt-1 text-xs text-slate-600">
+            Masukkan kode akses juri untuk membuka podium juara, data tab <strong>Hasil</strong>, dan kontrol reset login TPA.
+          </p>
+        </div>
+
+        <div id="juriAuthError" class="hidden mb-3 rounded-2xl border border-red-300 bg-red-50 p-3 text-xs font-bold text-red-700"></div>
+
+        <form id="juriAuthForm" class="space-y-3">
+          <input
+            type="password"
+            id="juriPinInput"
+            autocomplete="off"
+            placeholder="Masukkan kode akses juri..."
+            class="w-full rounded-2xl border-2 border-zamrud-200 bg-white px-4 py-3 text-sm font-extrabold tracking-wider text-zamrud-950 focus:border-zamrud-600 focus:outline-none focus:ring-2 focus:ring-emas-400/50"
+          />
+          <button
+            type="submit"
+            id="juriAuthSubmitBtn"
+            class="btn-primary-fasi w-full rounded-2xl px-4 py-3 text-sm font-extrabold text-white cursor-pointer"
+          >
+            Buka Dashboard Juri
+          </button>
+        </form>
+      </div>
+
+      <!-- KONTEN DASHBOARD JURI -->
+      <div id="juriContentWrapper" class="hidden space-y-5">
+        <div class="rounded-3xl border-2 border-emas-400/50 bg-gradient-to-r from-zamrud-950 via-zamrud-900 to-zamrud-950 p-5 sm:p-7 text-center text-white shadow-2xl relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="inline-flex items-center gap-2 rounded-full bg-red-600 px-3 py-1 text-xs font-extrabold tracking-widest uppercase shadow">
+              <span class="h-2 w-2 rounded-full bg-white animate-ping"></span>
+              <span>MONITOR UTAMA FASI XIII • JURI</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lastPollLabel" class="text-[11px] font-semibold text-emerald-200/80 hidden sm:inline">
+                Menunggu sinkronisasi...
+              </span>
+              <button
+                type="button"
+                id="toggleSoundBtn"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-zamrud-600 bg-zamrud-800/90 px-3 py-1.5 text-xs font-extrabold text-krem-50 hover:bg-zamrud-700 transition cursor-pointer"
+              >
+                <span id="soundIcon">🔊</span>
+                <span id="soundLabel">Suara ON</span>
+              </button>
+              <button
+                type="button"
+                id="refreshHasilBtn"
+                class="btn-gold-fasi inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold text-zamrud-950 cursor-pointer"
+              >
+                <span>↻</span>
+                <span>Segarkan</span>
+              </button>
+              <button
+                type="button"
+                id="lockJuriBtn"
+                class="rounded-xl border border-red-400/40 bg-red-950/70 px-3 py-1.5 text-xs font-extrabold text-red-200 hover:bg-red-900 transition cursor-pointer"
+              >
+                Kunci
+              </button>
+            </div>
+          </div>
+
+          <p class="font-serif text-emas-300 text-sm sm:text-base mb-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+          <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            JUARA 1 FASI XIII KEC. NGRAMBE
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm font-bold tracking-wider uppercase text-emas-300">
+            Cerdas Cermat TKA / TPA • Kabupaten Ngawi • Tahun 2026/2027
+          </p>
+        </div>
+
+        <div id="juriErrorBox" class="hidden rounded-2xl border-2 border-emas-400 bg-krem-50 p-4 text-xs sm:text-sm text-zamrud-950 shadow-lg">
+          <p class="font-extrabold text-zamrud-900">ℹ️ Informasi Koneksi Data Hasil (Tab "Hasil")</p>
+          <p id="juriErrorText" class="mt-1 text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- PODIUM -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end pt-2">
+          <div class="order-2 lg:order-1 lg:col-span-3">
+            <div class="rounded-3xl border-2 border-slate-300 bg-krem-50/95 p-5 text-center shadow-xl min-h-[225px] flex flex-col justify-between">
+              <div>
+                <div class="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-slate-400 bg-slate-200 font-display text-lg font-bold text-slate-700">
+                  2
+                </div>
+                <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Peringkat 2</p>
+                <h3 id="rank2Nama" class="mt-1.5 text-base font-extrabold text-zamrud-950 leading-snug">-</h3>
+                <p id="rank2Kode" class="mt-0.5 text-xs font-bold text-slate-500">-</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200">
+                <p id="rank2Skor" class="font-display text-3xl font-bold text-slate-800">-</p>
+                <p id="rank2Meta" class="text-[11px] font-semibold text-slate-500">-</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2 lg:col-span-6 relative">
+            <div id="dethroneGhostSlot" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"></div>
+
+            <div id="rank1Card" class="relative z-10 rounded-3xl border-4 border-emas-400 bg-gradient-to-b from-emas-100/90 via-krem-50 to-emas-100/80 p-6 sm:p-8 text-center podium-gold-glow min-h-[320px] flex flex-col justify-between overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emas-400 via-emas-200 to-emas-500"></div>
+
+              <div>
+                <div class="animate-crown inline-block text-5xl sm:text-6xl mb-2">👑</div>
+                <div>
+                  <span class="inline-block rounded-full bg-gradient-to-r from-zamrud-800 to-zamrud-900 border border-emas-400 px-4 py-1.5 text-xs sm:text-sm font-black tracking-widest uppercase text-emas-300 shadow">
+                    JUARA 1 FASI XIII KEC. NGRAMBE
+                  </span>
+                </div>
+                <h2 id="rank1Nama" class="mt-3 font-display text-2xl sm:text-4xl font-bold text-zamrud-950 leading-tight">
+                  Menunggu Hasil Regu...
+                </h2>
+                <p id="rank1Kode" class="mt-2 inline-block rounded-xl border border-emas-400 bg-emas-200/70 px-3 py-1 text-sm font-extrabold tracking-widest text-zamrud-900">
+                  -
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t-2 border-emas-300/80 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-600">Skor Tertinggi</p>
+                  <p id="rank1Skor" class="font-display text-5xl sm:text-6xl font-bold text-zamrud-800 leading-none mt-1">
+                    -
+                  </p>
+                </div>
+                <div class="hidden sm:block h-12 w-px bg-emas-300"></div>
+                <div class="text-center sm:text-left">
+                  <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-600">Benar / Salah</p>
+                  <p id="rank1BenarSalah" class="text-lg font-extrabold text-zamrud-950 mt-0.5">-</p>
+                  <p id="rank1Waktu" class="text-[11px] font-semibold text-slate-600">-</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-3 lg:order-3 lg:col-span-3">
+            <div class="rounded-3xl border-2 border-emas-600/40 bg-krem-50/95 p-5 text-center shadow-xl min-h-[210px] flex flex-col justify-between">
+              <div>
+                <div class="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-emas-600/60 bg-emas-200/70 font-display text-lg font-bold text-emas-600">
+                  3
+                </div>
+                <p class="text-[11px] font-extrabold uppercase tracking-widest text-emas-600">Peringkat 3</p>
+                <h3 id="rank3Nama" class="mt-1.5 text-base font-extrabold text-zamrud-950 leading-snug">-</h3>
+                <p id="rank3Kode" class="mt-0.5 text-xs font-bold text-slate-500">-</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200">
+                <p id="rank3Skor" class="font-display text-3xl font-bold text-emas-600">-</p>
+                <p id="rank3Meta" class="text-[11px] font-semibold text-slate-500">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABEL PERINGKAT LENGKAP -->
+        <div class="rounded-3xl border-2 border-emas-400/50 bg-krem-50/95 shadow-xl overflow-hidden">
+          <div class="bg-zamrud-900 px-5 py-3.5 flex items-center justify-between text-white">
+            <h3 class="font-display text-base font-bold flex items-center gap-2">
+              <span>📊</span> Daftar Peringkat Peserta (Tab Sheet: Hasil)
+            </h3>
+            <span id="totalHasilBadge" class="rounded-full bg-zamrud-800 border border-emas-400/40 px-3 py-0.5 text-xs font-extrabold text-emas-300">
+              0 Peserta
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-krem-200/80 border-b border-zamrud-200 text-[11px] uppercase tracking-wider text-zamrud-900 font-extrabold">
+                  <th class="py-3 px-4 w-16 text-center">Rank</th>
+                  <th class="py-3 px-4">Nama TPA / TPQ</th>
+                  <th class="py-3 px-4">Kode Regu</th>
+                  <th class="py-3 px-4 text-center">Benar / Salah</th>
+                  <th class="py-3 px-4 text-center">Waktu Submit</th>
+                  <th class="py-3 px-5 text-right">Skor</th>
+                </tr>
+              </thead>
+              <tbody id="hasilTableBody" class="divide-y divide-zamrud-100 text-sm">
+                <tr>
+                  <td colspan="6" class="py-8 text-center text-xs font-semibold text-slate-500">
+                    Belum ada data hasil dari Google Sheet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANEL RESET LOGIN TPA (KHUSUS JURI) -->
+        <div class="rounded-3xl border-2 border-zamrud-200 bg-krem-50/95 p-5 shadow-xl">
+          <h3 class="font-display text-base font-bold text-zamrud-950">
+            🛠️ Reset Status Login TPA (Jika Terkendala Teknis)
+          </h3>
+          <p class="mt-1 text-xs text-slate-600">
+            Mengosongkan status login di tab <strong>Peserta</strong> kolom C agar TPA dapat login kembali.
+          </p>
+          <div class="mt-3 flex flex-col sm:flex-row gap-2.5">
+            <select
+              id="resetTpaSelect"
+              class="flex-1 rounded-2xl border-2 border-zamrud-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-zamrud-950 focus:border-zamrud-600 focus:outline-none"
+            >
+              <option value="">Pilih TPA/TPQ yang akan direset...</option>
+            </select>
+            <button
+              type="button"
+              id="resetTpaBtn"
+              class="btn-gold-fasi rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold text-zamrud-950 cursor-pointer"
+            >
+              Reset Login TPA
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-6 text-center">
+      <p class="text-xs font-semibold text-emerald-100/75">
+        FASI XIII Kecamatan Ngrambe, Kabupaten Ngawi • Tahun 2026/2027 🌟
       </p>
     </footer>
   </div>
 
-  <!-- Kotak pesan notifikasi non-alert untuk validasi atau info -->
-  <div
-    id="toast-box"
-    role="status"
-    aria-live="polite"
-    class="pointer-events-none fixed inset-x-0 bottom-5 z-50 mx-auto hidden max-w-xs px-4"
-  >
-    <div class="rounded-2xl border-2 border-emas-400 bg-zamrud-900 px-4 py-2.5 text-center text-xs font-bold text-krem-50 shadow-lg">
-      <span id="toast-message"></span>
+  <!-- MODAL PENGATURAN URL WEB APP -->
+  <div id="configModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl border-2 border-emas-400 bg-krem-50 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-zamrud-900 px-5 py-4 flex items-center justify-between text-white">
+        <h3 class="font-display text-base font-bold flex items-center gap-2">
+          <span>⚙️</span> Pengaturan URL Google Apps Script Web App
+        </h3>
+        <button id="closeConfigModalBtn" type="button" class="text-emerald-200 hover:text-white text-lg font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <div class="rounded-2xl border border-zamrud-200 bg-white p-3.5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+          <p class="font-extrabold text-zamrud-900">Pengaturan Script Properties di Apps Script:</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><code>SHEET_ID</code> = ID Google Sheet</li>
+            <li><code>JURI_PIN</code> = Kode akses khusus dashboard juri</li>
+            <li>Tab <code>Peserta</code>: Kolom A = Nama TPA/TPQ, Kolom B = Kode Regu, Kolom C = Status_Login</li>
+          </ul>
+        </div>
+
+        <div>
+          <label for="webAppUrlInput" class="block text-xs font-extrabold uppercase tracking-wide text-zamrud-900 mb-1.5">
+            URL Web App
+          </label>
+          <input
+            type="url"
+            id="webAppUrlInput"
+            placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+            class="w-full rounded-2xl border-2 border-zamrud-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-zamrud-950 focus:border-zamrud-600 focus:outline-none focus:ring-2 focus:ring-emas-400/50"
+          />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            id="clearWebAppUrlBtn"
+            class="rounded-2xl border-2 border-slate-300 bg-white px-4 py-2.5 text-xs font-extrabold text-slate-700 hover:bg-slate-50 cursor-pointer"
+          >
+            Hapus URL
+          </button>
+          <button
+            type="button"
+            id="saveWebAppUrlBtn"
+            class="btn-primary-fasi flex-1 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer"
+          >
+            Simpan &amp; Hubungkan Sheet
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-5 z-50 mx-auto hidden max-w-sm px-4">
+    <div class="rounded-2xl border-2 border-emas-400 bg-zamrud-950 px-4 py-2.5 text-center text-xs font-bold text-krem-50 shadow-2xl">
+      <span id="toastText"></span>
     </div>
   </div>
 
   <script>
-    /**
-     * Data 3 soal pilihan ganda (A, B, C, D) bertema FASI / keislaman dasar anak sholeh.
-     * Setiap soal dilengkapi kategori lomba/materi khas FASI dan pembahasan singkat.
-     */
-    const SOAL_FASI = [
-      {
-        id: 1,
-        kategori: "Rukun Islam & Ibadah",
-        pertanyaan: "Berapa jumlah rukun Islam yang wajib diketahui dan diamalkan oleh setiap muslim?",
-        opsi: {
-          A: "3 Rukun",
-          B: "4 Rukun",
-          C: "5 Rukun",
-          D: "6 Rukun"
-        },
-        jawabanBenar: "C",
-        pembahasan: "Rukun Islam ada 5: Syahadat, Shalat, Zakat, Puasa Ramadhan, dan Haji bagi yang mampu."
-      },
-      {
-        id: 2,
-        kategori: "Adab & Akhlak Mulia",
-        pertanyaan: "Ketika bertemu guru ngaji atau teman di TPA, ucapan salam yang diajarkan Islam adalah...",
-        opsi: {
-          A: "Assalamu'alaikum warahmatullahi wabarakatuh",
-          B: "Alhamdulillahirobbil 'alamin",
-          C: "Subhanallah wa bihamdihi",
-          D: "Astagfirullahal 'azim"
-        },
-        jawabanBenar: "A",
-        pembahasan: "Mengucapkan salam 'Assalamu'alaikum' adalah doa keselamatan dan tanda kasih sayang sesama muslim."
-      },
-      {
-        id: 3,
-        kategori: "Al-Qur'an & Surah Pendek",
-        pertanyaan: "Surah pendek dalam Al-Qur'an yang artinya 'Keesaan Allah' dan sering dibaca saat shalat adalah...",
-        opsi: {
-          A: "Al-Falaq",
-          B: "Al-Ikhlas",
-          C: "An-Nas",
-          D: "Al-Lahab"
-        },
-        jawabanBenar: "B",
-        pembahasan: "Surah Al-Ikhlas menegaskan bahwa Allah SWT itu Maha Esa dan tempat bergantung segala sesuatu."
-      }
-    ];
+      function syncConfigButtonAccess() {
+      const canEditConfig = Boolean(appState.juriAuthorized);
 
-    // State aplikasi kuis
-    const state = {
-      indeksSoal: 0, // 0, 1, atau 2
-      jawabanUser: {}, // contoh: { 1: 'C', 2: 'A', 3: null }
-      namaPeserta: "",
-      selesai: false,
-      tampilkanRincian: false
+      openConfigModalBtn.disabled = !canEditConfig;
+      openConfigModalBtn.setAttribute('aria-disabled', String(!canEditConfig));
+
+      if (canEditConfig) {
+        openConfigModalBtn.classList.remove('opacity-65', 'cursor-not-allowed', 'pointer-events-none');
+        openConfigModalBtn.classList.add('hover:bg-zamrud-800', 'hover:border-emas-300', 'cursor-pointer');
+        openConfigModalBtn.title = 'Ubah URL Google Apps Script Web App (Khusus Juri)';
+      } else {
+        openConfigModalBtn.classList.remove('hover:bg-zamrud-800', 'hover:border-emas-300', 'cursor-pointer');
+        openConfigModalBtn.classList.add('opacity-65', 'cursor-not-allowed');
+        openConfigModalBtn.title = 'Hanya dapat diubah oleh juri setelah login kode akses';
+      }
+    }
+      
+    const STORAGE_URL_KEY = 'fasi13_ngrambe_webapp_url';
+    const STORAGE_LOGGED_TPA_KEY = 'fasi13_logged_in_tpa';
+    const POLLING_INTERVAL_MS = 10000;
+
+    const appState = {
+      webAppUrl: localStorage.getItem(STORAGE_URL_KEY) || '',
+      loggedInTpa: localStorage.getItem(STORAGE_LOGGED_TPA_KEY) || '',
+      juriPin: '',
+      juriAuthorized: false,
+      mode: 'peserta',
+      pesertaList: [],
+      selectedPeserta: null,
+      soalList: [],
+      indeksSoal: 0,
+      jawabanUser: {},
+      tampilkanRincian: false,
+      hasilList: [],
+      previousChampion: null,
+      soundEnabled: true,
+      pollTimer: null
     };
 
-    const appContainer = document.getElementById("app-container");
-    const namaPesertaInput = document.getElementById("nama-peserta");
-    const toastBox = document.getElementById("toast-box");
-    const toastMessage = document.getElementById("toast-message");
-    let toastTimeout = null;
+    const navPesertaBtn = document.getElementById('navPesertaBtn');
+    const navJuriBtn = document.getElementById('navJuriBtn');
+    const pesertaSection = document.getElementById('pesertaSection');
+    const juriSection = document.getElementById('juriSection');
 
-    /**
-     * Menampilkan pesan singkat di bagian bawah layar tanpa menggunakan alert().
-     */
-    function tampilkanPesan(teks) {
-      try {
-        toastMessage.textContent = teks;
-        toastBox.classList.remove("hidden");
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toastBox.classList.add("hidden");
-        }, 2200);
-      } catch (err) {
-        console.error("Gagal menampilkan pesan:", err);
+    const juriAuthCard = document.getElementById('juriAuthCard');
+    const juriAuthForm = document.getElementById('juriAuthForm');
+    const juriPinInput = document.getElementById('juriPinInput');
+    const juriAuthError = document.getElementById('juriAuthError');
+    const juriContentWrapper = document.getElementById('juriContentWrapper');
+    const lockJuriBtn = document.getElementById('lockJuriBtn');
+
+    const resetTpaSelect = document.getElementById('resetTpaSelect');
+    const resetTpaBtn = document.getElementById('resetTpaBtn');
+
+    const connDot = document.getElementById('connDot');
+    const connStatusText = document.getElementById('connStatusText');
+    const missingUrlBanner = document.getElementById('missingUrlBanner');
+    const bannerOpenConfigBtn = document.getElementById('bannerOpenConfigBtn');
+
+    const configModal = document.getElementById('configModal');
+    const openConfigModalBtn = document.getElementById('openConfigModalBtn');
+    const closeConfigModalBtn = document.getElementById('closeConfigModalBtn');
+    const webAppUrlInput = document.getElementById('webAppUrlInput');
+    const saveWebAppUrlBtn = document.getElementById('saveWebAppUrlBtn');
+    const clearWebAppUrlBtn = document.getElementById('clearWebAppUrlBtn');
+
+    const loginCard = document.getElementById('loginCard');
+    const quizWrapper = document.getElementById('quizWrapper');
+    const loginForm = document.getElementById('loginForm');
+    const loginErrorBox = document.getElementById('loginErrorBox');
+    const loginErrorText = document.getElementById('loginErrorText');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const loginBtnSpinner = document.getElementById('loginBtnSpinner');
+
+    const tpaSearchInput = document.getElementById('tpaSearchInput');
+    const selectedNamaTpa = document.getElementById('selectedNamaTpa');
+    const tpaDropdownBtn = document.getElementById('tpaDropdownBtn');
+    const tpaChevron = document.getElementById('tpaChevron');
+    const tpaDropdownMenu = document.getElementById('tpaDropdownMenu');
+    const tpaDropdownUl = document.getElementById('tpaDropdownUl');
+    const tpaEmptyState = document.getElementById('tpaEmptyState');
+    const reloadPesertaBtn = document.getElementById('reloadPesertaBtn');
+
+    const kodeReguInput = document.getElementById('kodeReguInput');
+    const toggleKodeVisibilityBtn = document.getElementById('toggleKodeVisibilityBtn');
+    const iconEyeOpen = document.getElementById('iconEyeOpen');
+    const iconEyeClosed = document.getElementById('iconEyeClosed');
+
+    const activeTpaTitle = document.getElementById('activeTpaTitle');
+    const activeKodeBadge = document.getElementById('activeKodeBadge');
+    const exitPesertaBtn = document.getElementById('exitPesertaBtn');
+    const quizDynamicContainer = document.getElementById('quizDynamicContainer');
+
+    const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+    const refreshHasilBtn = document.getElementById('refreshHasilBtn');
+    const lastPollLabel = document.getElementById('lastPollLabel');
+    const juriErrorBox = document.getElementById('juriErrorBox');
+    const juriErrorText = document.getElementById('juriErrorText');
+
+    const toastBox = document.getElementById('toastBox');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastBox.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add('hidden');
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function setConnectionBadge(stateType, text) {
+      connStatusText.textContent = text;
+      if (stateType === 'connected') {
+        connDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse';
+      } else if (stateType === 'error') {
+        connDot.className = 'h-2.5 w-2.5 rounded-full bg-red-400';
+      } else {
+        connDot.className = 'h-2.5 w-2.5 rounded-full bg-amber-400';
       }
     }
 
-    /**
-     * Menghindari karakter berbahaya saat menyisipkan teks ke HTML.
-     */
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    function updateMissingUrlBanner() {
+      if (!appState.webAppUrl) {
+        missingUrlBanner.classList.remove('hidden');
+        setConnectionBadge('idle', 'URL Web App Belum Diatur');
+      } else {
+        missingUrlBanner.classList.add('hidden');
+      }
     }
 
-    /**
-     * Merender halaman soal aktif (Soal 1/3, 2/3, atau 3/3).
-     */
-    function renderSoal() {
-      const soal = SOAL_FASI[state.indeksSoal];
-      const nomorTampil = state.indeksSoal + 1;
-      const totalSoal = SOAL_FASI.length;
-      const persentaseProgres = Math.round((nomorTampil / totalSoal) * 100);
-      const pilihanSaatIni = state.jawabanUser[soal.id] || null;
-      const jumlahTerjawab = Object.values(state.jawabanUser).filter(Boolean).length;
+    async function apiGet(action, extraParams = {}) {
+      if (!appState.webAppUrl) {
+        throw new Error('URL Google Apps Script Web App belum diatur.');
+      }
+      const query = new URLSearchParams({
+        action,
+        _t: String(Date.now()),
+        ...extraParams
+      });
+      const sep = appState.webAppUrl.includes('?') ? '&' : '?';
+      const url = `${appState.webAppUrl}${sep}${query.toString()}`;
+      const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+      if (!res.ok) throw new Error(`HTTP ${res.status} saat mengakses ${action}`);
+      const json = await res.json();
+      if (json.status !== 'ok') throw new Error(json.message || `Respons tidak valid pada ${action}`);
+      return json.data;
+    }
 
-      const hurufOpsi = ["A", "B", "C", "D"];
-      const opsiHTML = hurufOpsi
-        .map((huruf) => {
-          const terpilih = pilihanSaatIni === huruf;
-          const kelasTombol = terpilih
-            ? "border-zamrud-700 bg-zamrud-50 ring-2 ring-emas-400 text-zamrud-900 shadow-sm"
-            : "border-zamrud-200 bg-white hover:border-zamrud-500 hover:bg-krem-50 text-slate-800";
+    async function apiPost(payload) {
+      if (!appState.webAppUrl) {
+        throw new Error('URL Google Apps Script Web App belum diatur.');
+      }
+      const res = await fetch(appState.webAppUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status} saat mengirim data ke Google Sheet`);
+      const json = await res.json();
+      if (json.status !== 'ok') throw new Error(json.message || 'Gagal memproses permintaan');
+      return json;
+    }
 
-          const kelasBadge = terpilih
-            ? "bg-gradient-to-br from-emas-400 to-emas-600 text-zamrud-950 border-emas-300"
-            : "bg-zamrud-100 text-zamrud-800 border-zamrud-200";
+    function populateResetDropdown() {
+      resetTpaSelect.innerHTML = '<option value="">Pilih TPA/TPQ yang akan direset...</option>';
+      appState.pesertaList.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.namaTpa;
+        opt.textContent = p.sudahLogin ? `${p.namaTpa} (Sudah Login)` : p.namaTpa;
+        resetTpaSelect.appendChild(opt);
+      });
+    }
 
-          return `
-            <button
-              type="button"
-              data-opsi="${huruf}"
-              aria-pressed="${terpilih}"
-              class="opsi-btn flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all duration-150 active:scale-[0.99] ${kelasTombol}"
-            >
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-base font-extrabold ${kelasBadge}">
-                ${huruf}
-              </span>
-              <span class="flex-1 text-sm sm:text-[15px] font-bold leading-snug">
-                ${escapeHTML(soal.opsi[huruf])}
-              </span>
-              ${
-                terpilih
-                  ? `<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zamrud-700 text-xs font-bold text-emas-300" aria-hidden="true">✓</span>`
-                  : `<span class="h-6 w-6 shrink-0 rounded-full border border-slate-200" aria-hidden="true"></span>`
-              }
-            </button>
-          `;
-        })
-        .join("");
+    async function loadPesertaFromSheet(showFeedback = false) {
+      updateMissingUrlBanner();
+      if (!appState.webAppUrl) {
+        appState.pesertaList = [];
+        renderTpaDropdown('');
+        populateResetDropdown();
+        return;
+      }
 
-      const adalahSoalTerakhir = state.indeksSoal === totalSoal - 1;
+      setConnectionBadge('idle', 'Memuat Peserta...');
+      try {
+        const data = await apiGet('getPeserta');
+        appState.pesertaList = Array.isArray(data)
+          ? data.map(item => ({
+              namaTpa: String(item.namaTpa || '').trim(),
+              sudahLogin: Boolean(item.sudahLogin)
+            })).filter(p => p.namaTpa)
+          : [];
 
-      appContainer.innerHTML = `
-        <section class="animate-fade-up flex flex-1 flex-col justify-between rounded-3xl border-2 border-zamrud-200/90 bg-white/95 p-4 sm:p-5 card-fasi">
+        setConnectionBadge('connected', `Sheet Terhubung (${appState.pesertaList.length} TPA)`);
+        renderTpaDropdown(tpaSearchInput.value);
+        populateResetDropdown();
+        if (showFeedback) {
+          showToast(`Berhasil memuat ${appState.pesertaList.length} data TPA/TPQ.`);
+        }
+      } catch (err) {
+        appState.pesertaList = [];
+        renderTpaDropdown('');
+        populateResetDropdown();
+        setConnectionBadge('error', 'Gagal Muat Peserta');
+        if (showFeedback) showToast(`Gagal memuat Peserta: ${err.message}`);
+      }
+    }
+
+    function renderTpaDropdown(keyword = '') {
+      const q = keyword.trim().toLowerCase();
+      const filtered = appState.pesertaList.filter(item =>
+        item.namaTpa.toLowerCase().includes(q)
+      );
+
+      tpaDropdownUl.innerHTML = '';
+      if (filtered.length === 0) {
+        tpaEmptyState.classList.remove('hidden');
+        return;
+      }
+
+      tpaEmptyState.classList.add('hidden');
+      filtered.forEach(item => {
+        const isSelected = selectedNamaTpa.value === item.namaTpa;
+        const locked = item.sudahLogin || (appState.loggedInTpa && appState.loggedInTpa.toLowerCase() === item.namaTpa.toLowerCase());
+        const li = document.createElement('li');
+        li.className = `px-4 py-2.5 text-sm flex items-center justify-between transition ${
+          locked
+            ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+            : isSelected
+              ? 'bg-zamrud-100 text-zamrud-950 font-extrabold cursor-pointer'
+              : 'text-slate-700 hover:bg-zamrud-50 font-semibold cursor-pointer'
+        }`;
+        li.innerHTML = `
+          <span>${escapeHTML(item.namaTpa)}</span>
+          <span class="text-[11px] font-bold ${locked ? 'text-red-500' : 'text-zamrud-700'}">
+            ${locked ? 'Sudah Login' : (isSelected ? '✓' : '')}
+          </span>
+        `;
+        if (!locked) {
+          li.addEventListener('click', () => {
+            selectedNamaTpa.value = item.namaTpa;
+            tpaSearchInput.value = item.namaTpa;
+            hideLoginError();
+            closeTpaDropdown();
+          });
+        }
+        tpaDropdownUl.appendChild(li);
+      });
+    }
+
+    function openTpaDropdown() {
+      tpaDropdownMenu.classList.remove('hidden');
+      tpaChevron.classList.add('rotate-180');
+      renderTpaDropdown(tpaSearchInput.value === selectedNamaTpa.value ? '' : tpaSearchInput.value);
+    }
+
+    function closeTpaDropdown() {
+      tpaDropdownMenu.classList.add('hidden');
+      tpaChevron.classList.remove('rotate-180');
+    }
+
+    tpaSearchInput.addEventListener('focus', openTpaDropdown);
+    tpaSearchInput.addEventListener('input', (e) => {
+      selectedNamaTpa.value = '';
+      hideLoginError();
+      openTpaDropdown();
+      renderTpaDropdown(e.target.value);
+    });
+    tpaDropdownBtn.addEventListener('click', () => {
+      if (tpaDropdownMenu.classList.contains('hidden')) {
+        openTpaDropdown();
+        tpaSearchInput.focus();
+      } else {
+        closeTpaDropdown();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!tpaDropdownWrapper.contains(e.target)) {
+        closeTpaDropdown();
+      }
+    });
+
+    reloadPesertaBtn.addEventListener('click', () => loadPesertaFromSheet(true));
+
+    kodeReguInput.addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase();
+      hideLoginError();
+    });
+
+    toggleKodeVisibilityBtn.addEventListener('click', () => {
+      const isPass = kodeReguInput.type === 'password';
+      kodeReguInput.type = isPass ? 'text' : 'password';
+      iconEyeOpen.classList.toggle('hidden', isPass);
+      iconEyeClosed.classList.toggle('hidden', !isPass);
+    });
+
+    function showLoginError(msg) {
+      loginErrorText.textContent = msg;
+      loginErrorBox.classList.remove('hidden');
+    }
+
+    function hideLoginError() {
+      loginErrorBox.classList.add('hidden');
+    }
+
+    function setLoginLoading(loading) {
+      loginSubmitBtn.disabled = loading;
+      loginBtnText.textContent = loading ? 'Memverifikasi & Memuat Soal...' : 'Login Peserta & Mulai Kuis';
+      loginBtnSpinner.classList.toggle('hidden', !loading);
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideLoginError();
+
+      if (!appState.webAppUrl) {
+        showLoginError('URL Google Apps Script Web App belum diatur.');
+        configModal.classList.remove('hidden');
+        return;
+      }
+
+      const namaTpaInput = (selectedNamaTpa.value || tpaSearchInput.value).trim();
+      const kodeInput = kodeReguInput.value.trim().toUpperCase();
+
+      if (!namaTpaInput) {
+        showLoginError('Silakan pilih atau ketik Nama TPA/TPQ terlebih dahulu.');
+        tpaSearchInput.focus();
+        return;
+      }
+      if (!kodeInput) {
+        showLoginError('Silakan masukkan Kode Regu Anda.');
+        kodeReguInput.focus();
+        return;
+      }
+      if (appState.loggedInTpa && appState.loggedInTpa.toLowerCase() === namaTpaInput.toLowerCase()) {
+        showLoginError(`Perangkat ini sudah digunakan untuk login ${namaTpaInput} (1 TPA hanya bisa login 1x).`);
+        return;
+      }
+
+      setLoginLoading(true);
+      try {
+        const loginRes = await apiPost({
+          action: 'loginPeserta',
+          namaTpa: namaTpaInput,
+          kodeRegu: kodeInput
+        });
+
+        const soalData = await apiGet('getSoal');
+        if (!Array.isArray(soalData) || soalData.length === 0) {
+          throw new Error('Tab sheet "Soal" masih kosong.');
+        }
+
+        localStorage.setItem(STORAGE_LOGGED_TPA_KEY, loginRes.data.namaTpa);
+        appState.loggedInTpa = loginRes.data.namaTpa;
+
+        appState.soalList = soalData.map((s, idx) => ({
+          id: s.id ?? idx + 1,
+          kategori: String(s.kategori || 'FASI').trim(),
+          pertanyaan: String(s.pertanyaan || '').trim(),
+          opsi: {
+            A: String(s.opsi?.A ?? s.A ?? '').trim(),
+            B: String(s.opsi?.B ?? s.B ?? '').trim(),
+            C: String(s.opsi?.C ?? s.C ?? '').trim(),
+            D: String(s.opsi?.D ?? s.D ?? '').trim()
+          },
+          jawabanBenar: String(s.jawabanBenar || 'A').trim().toUpperCase(),
+          pembahasan: String(s.pembahasan || '').trim()
+        }));
+
+        appState.selectedPeserta = {
+          namaTpa: loginRes.data.namaTpa,
+          kodeRegu: loginRes.data.kodeRegu
+        };
+        appState.indeksSoal = 0;
+        appState.jawabanUser = {};
+        appState.tampilkanRincian = false;
+
+        activeTpaTitle.textContent = appState.selectedPeserta.namaTpa;
+        activeKodeBadge.textContent = appState.selectedPeserta.kodeRegu;
+
+        loginCard.classList.add('hidden');
+        quizWrapper.classList.remove('hidden');
+        quizWrapper.classList.add('flex');
+
+        renderSoalAktif();
+        showToast(`Selamat mengerjakan, ${appState.selectedPeserta.namaTpa}!`);
+      } catch (err) {
+        showLoginError(err.message || 'Gagal login.');
+      } finally {
+        setLoginLoading(false);
+      }
+    });
+
+    exitPesertaBtn.addEventListener('click', () => {
+      appState.selectedPeserta = null;
+      appState.soalList = [];
+      appState.indeksSoal = 0;
+      appState.jawabanUser = {};
+      appState.tampilkanRincian = false;
+      kodeReguInput.value = '';
+      selectedNamaTpa.value = '';
+      tpaSearchInput.value = '';
+      quizWrapper.classList.add('hidden');
+      quizWrapper.classList.remove('flex');
+      loginCard.classList.remove('hidden');
+      loadPesertaFromSheet(false);
+    });
+
+    function renderSoalAktif() {
+      const totalSoal = appState.soalList.length;
+      const soal = appState.soalList[appState.indeksSoal];
+      const nomor = appState.indeksSoal + 1;
+      const persen = Math.round((nomor / totalSoal) * 100);
+      const pilihan = appState.jawabanUser[soal.id] || null;
+      const terjawab = Object.values(appState.jawabanUser).filter(Boolean).length;
+      const isTerakhir = appState.indeksSoal === totalSoal - 1;
+
+      const opsiHtml = ['A', 'B', 'C', 'D'].map(huruf => {
+        const terpilih = pilihan === huruf;
+        const cardStyle = terpilih
+          ? 'border-zamrud-700 bg-zamrud-50 ring-2 ring-emas-400 text-zamrud-950 shadow-sm'
+          : 'border-zamrud-200 bg-white hover:border-zamrud-500 hover:bg-krem-50 text-slate-800';
+        const badgeStyle = terpilih
+          ? 'bg-gradient-to-br from-emas-400 to-emas-600 text-zamrud-950 border-emas-300'
+          : 'bg-zamrud-100 text-zamrud-800 border-zamrud-200';
+
+        return `
+          <button
+            type="button"
+            data-huruf="${huruf}"
+            aria-pressed="${terpilih}"
+            class="opsi-item flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all active:scale-[0.99] cursor-pointer ${cardStyle}"
+          >
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-base font-extrabold ${badgeStyle}">
+              ${huruf}
+            </span>
+            <span class="flex-1 text-sm font-bold leading-snug">
+              ${escapeHTML(soal.opsi[huruf])}
+            </span>
+            ${
+              terpilih
+                ? '<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zamrud-700 text-xs font-bold text-emas-300">✓</span>'
+                : '<span class="h-6 w-6 shrink-0 rounded-full border border-slate-200"></span>'
+            }
+          </button>
+        `;
+      }).join('');
+
+      quizDynamicContainer.innerHTML = `
+        <section class="animate-fade-up flex flex-1 flex-col justify-between rounded-3xl border-2 border-zamrud-200 bg-krem-50/95 p-4 sm:p-5 card-fasi">
           <div>
-            <!-- Indikator Progres Soal 1/3, 2/3, 3/3 -->
             <div class="mb-3">
               <div class="mb-1.5 flex items-center justify-between text-xs font-extrabold">
                 <span class="rounded-full bg-zamrud-100 px-3 py-1 text-zamrud-800">
-                  Soal ${nomorTampil} / ${totalSoal}
+                  Soal ${nomor} / ${totalSoal}
                 </span>
                 <span class="rounded-full bg-emas-100 px-2.5 py-1 text-emas-600">
                   ${escapeHTML(soal.kategori)}
@@ -334,54 +1197,55 @@
               <div class="h-2.5 w-full overflow-hidden rounded-full bg-krem-200 p-0.5">
                 <div
                   class="h-full rounded-full bg-gradient-to-r from-zamrud-600 via-zamrud-500 to-emas-400 transition-all duration-300"
-                  style="width: ${persentaseProgres}%"
+                  style="width: ${persen}%"
                 ></div>
               </div>
             </div>
 
-            <!-- Teks Pertanyaan -->
-            <div class="mb-4 rounded-2xl border border-emas-300/70 bg-krem-50 p-3.5">
-              <p class="text-[15px] sm:text-base font-bold leading-relaxed text-zamrud-950">
-                ${nomorTampil}. ${escapeHTML(soal.pertanyaan)}
+            <div class="mb-4 rounded-2xl border border-emas-300/80 bg-white p-3.5">
+              <p class="text-[15px] font-bold leading-relaxed text-zamrud-950">
+                ${nomor}. ${escapeHTML(soal.pertanyaan)}
               </p>
             </div>
 
-            <!-- Pilihan Jawaban A, B, C, D -->
-            <div class="space-y-2.5" role="group" aria-label="Pilihan jawaban A sampai D">
-              ${opsiHTML}
+            <div class="space-y-2.5">
+              ${opsiHtml}
             </div>
           </div>
 
-          <!-- Navigasi Sebelumnya / Selanjutnya / Selesai -->
           <div class="mt-5 pt-2">
-            <div class="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold text-slate-500">
-              <span>Terjawab: <strong class="text-zamrud-700">${jumlahTerjawab} dari ${totalSoal}</strong></span>
-              <span>${pilihanSaatIni ? `Pilihanmu: <strong class="text-zamrud-800">${pilihanSaatIni}</strong>` : "Pilih salah satu jawaban"}</span>
+            <div class="mb-2 flex items-center justify-between px-1 text-[11px] font-semibold text-slate-600">
+              <span>Terjawab: <strong class="text-zamrud-800">${terjawab} dari ${totalSoal}</strong></span>
+              <span>${pilihan ? `Pilihanmu: <strong class="text-zamrud-900">${pilihan}</strong>` : 'Pilih A, B, C, atau D'}</span>
             </div>
 
             <div class="flex items-center gap-2.5">
               <button
                 type="button"
-                id="btn-sebelumnya"
-                ${state.indeksSoal === 0 ? "disabled" : ""}
-                class="flex-1 rounded-2xl border-2 border-zamrud-300 bg-krem-50 px-3 py-3 text-sm font-extrabold text-zamrud-800 transition hover:bg-zamrud-50 disabled:cursor-not-allowed disabled:opacity-40"
+                id="prevSoalBtn"
+                ${appState.indeksSoal === 0 ? 'disabled' : ''}
+                class="flex-1 rounded-2xl border-2 border-zamrud-300 bg-white px-3 py-3 text-sm font-extrabold text-zamrud-800 transition hover:bg-zamrud-50 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
               >
                 ← Sebelumnya
               </button>
 
               ${
-                adalahSoalTerakhir
+                isTerakhir
                   ? `<button
                       type="button"
-                      id="btn-selesai"
-                      class="btn-gold-fasi flex-[1.35] rounded-2xl px-4 py-3 text-sm font-extrabold text-zamrud-950"
+                      id="submitKuisBtn"
+                      class="btn-gold-fasi flex-[1.35] rounded-2xl px-4 py-3 text-sm font-extrabold text-zamrud-950 flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      Selesai &amp; Lihat Nilai ★
+                      <span id="submitKuisText">Selesai &amp; Kirim Nilai ★</span>
+                      <svg id="submitKuisSpinner" class="hidden h-4 w-4 animate-spin text-zamrud-950" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
                     </button>`
                   : `<button
                       type="button"
-                      id="btn-selanjutnya"
-                      class="btn-primary-fasi flex-[1.35] rounded-2xl px-4 py-3 text-sm font-extrabold text-white"
+                      id="nextSoalBtn"
+                      class="btn-primary-fasi flex-[1.35] rounded-2xl px-4 py-3 text-sm font-extrabold text-white cursor-pointer"
                     >
                       Selanjutnya →
                     </button>`
@@ -391,159 +1255,149 @@
         </section>
       `;
 
-      pasangkanEventSoal(soal.id);
-    }
-
-    /**
-     * Menghubungkan event listener pada tombol pilihan A-D dan navigasi soal.
-     */
-    function pasangkanEventSoal(idSoalAktif) {
-      const tombolOpsi = appContainer.querySelectorAll(".opsi-btn");
-      tombolOpsi.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const hurufDipilih = btn.getAttribute("data-opsi");
-          state.jawabanUser[idSoalAktif] = hurufDipilih;
-          renderSoal();
+      quizDynamicContainer.querySelectorAll('.opsi-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.jawabanUser[soal.id] = btn.getAttribute('data-huruf');
+          renderSoalAktif();
         });
       });
 
-      const btnPrev = document.getElementById("btn-sebelumnya");
-      if (btnPrev) {
-        btnPrev.addEventListener("click", () => {
-          if (state.indeksSoal > 0) {
-            state.indeksSoal -= 1;
-            renderSoal();
+      const prevBtn = document.getElementById('prevSoalBtn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (appState.indeksSoal > 0) {
+            appState.indeksSoal -= 1;
+            renderSoalAktif();
           }
         });
       }
 
-      const btnNext = document.getElementById("btn-selanjutnya");
-      if (btnNext) {
-        btnNext.addEventListener("click", () => {
-          if (!state.jawabanUser[idSoalAktif]) {
-            tampilkanPesan("Silakan pilih jawaban A, B, C, atau D dulu ya!");
+      const nextBtn = document.getElementById('nextSoalBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (!appState.jawabanUser[soal.id]) {
+            showToast('Pilih jawaban A, B, C, atau D dulu ya!');
             return;
           }
-          if (state.indeksSoal < SOAL_FASI.length - 1) {
-            state.indeksSoal += 1;
-            renderSoal();
+          if (appState.indeksSoal < totalSoal - 1) {
+            appState.indeksSoal += 1;
+            renderSoalAktif();
           }
         });
       }
 
-      const btnSelesai = document.getElementById("btn-selesai");
-      if (btnSelesai) {
-        btnSelesai.addEventListener("click", () => {
-          const belumTerjawab = SOAL_FASI.filter((s) => !state.jawabanUser[s.id]);
-          if (belumTerjawab.length > 0) {
-            const nomorKosong = belumTerjawab.map((s) => s.id).join(", ");
-            tampilkanPesan(`Masih ada soal nomor ${nomorKosong} yang belum dijawab!`);
-            return;
-          }
-          state.selesai = true;
-          state.tampilkanRincian = false;
-          renderHasil();
-        });
+      const submitBtn = document.getElementById('submitKuisBtn');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', handleSelesaiDanKirimNilai);
       }
     }
 
-    /**
-     * Menghitung jumlah benar, salah, dan nilai akhir (skala 0 - 100).
-     */
-    function hitungNilai() {
+    function hitungSkorKuis() {
+      const total = appState.soalList.length;
       let benar = 0;
-      SOAL_FASI.forEach((soal) => {
-        if (state.jawabanUser[soal.id] === soal.jawabanBenar) {
+      appState.soalList.forEach(s => {
+        if (appState.jawabanUser[s.id] === s.jawabanBenar) {
           benar += 1;
         }
       });
-      const salah = SOAL_FASI.length - benar;
-      const skor = Math.round((benar / SOAL_FASI.length) * 100);
-      return { benar, salah, total: SOAL_FASI.length, skor };
+      const salah = total - benar;
+      const skor = total > 0 ? Math.round((benar / total) * 100) : 0;
+      return { benar, salah, total, skor };
     }
 
-    /**
-     * Menentukan predikat & ucapan penyemangat khas FASI berdasarkan skor.
-     */
-    function getUcapanFASI(skor) {
-      if (skor === 100) {
-        return {
-          salam: "Mumtaz! Barakallahu fiik!",
-          deskripsi: "Masya Allah, seluruh jawabanmu tepat! Teruslah semangat belajar dan berakhlak mulia."
-        };
+    async function handleSelesaiDanKirimNilai() {
+      const belum = appState.soalList.filter(s => !appState.jawabanUser[s.id]);
+      if (belum.length > 0) {
+        const nomorKosong = belum.map((_, i) => i + 1).join(', ');
+        showToast(`Masih ada soal ke-${nomorKosong} yang belum dijawab!`);
+        return;
       }
-      if (skor >= 60) {
-        return {
-          salam: "Barakallahu fiik! Hebat!",
-          deskripsi: "Alhamdulillah, usahamu sudah bagus sekali. Yuk, cek rincian jawaban jika ingin mengulas lagi!"
-        };
+
+      const hasil = hitungSkorKuis();
+      const submitBtn = document.getElementById('submitKuisBtn');
+      const submitText = document.getElementById('submitKuisText');
+      const submitSpinner = document.getElementById('submitKuisSpinner');
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = 'Mengirim Nilai...';
+      if (submitSpinner) submitSpinner.classList.remove('hidden');
+
+      let terkirimKeSheet = false;
+      let pesanKirim = '';
+
+      try {
+        await apiPost({
+          action: 'submitNilai',
+          namaTpa: appState.selectedPeserta.namaTpa,
+          kodeRegu: appState.selectedPeserta.kodeRegu,
+          skor: hasil.skor,
+          benar: hasil.benar,
+          salah: hasil.salah,
+          total: hasil.total
+        });
+        terkirimKeSheet = true;
+        pesanKirim = 'Nilai berhasil dikirim ke tab "Hasil" di Google Sheet.';
+        showToast('Alhamdulillah! Nilai berhasil dikirim.');
+      } catch (err) {
+        terkirimKeSheet = false;
+        pesanKirim = `Gagal mengirim otomatis ke Sheet: ${err.message}`;
+        showToast('Gagal mengirim nilai ke Sheet.');
       }
-      return {
-        salam: "Tetap Semangat! Barakallahu fiik!",
-        deskripsi: "Jangan berkecil hati ya anak sholeh. Setiap latihan adalah ilmu baru yang bermanfaat."
-      };
+
+      renderHasilKuis(hasil, terkirimKeSheet, pesanKirim);
     }
 
-    /**
-     * Membuat potongan HTML rincian jawaban per soal saat tombol rincian diaktifkan.
-     */
-    function buatRincianHTML() {
-      return SOAL_FASI.map((soal, idx) => {
-        const jawabanKamu = state.jawabanUser[soal.id] || "-";
-        const isBenar = jawabanKamu === soal.jawabanBenar;
-
+    function buatRincianJawabanHtml() {
+      return appState.soalList.map((soal, idx) => {
+        const jawab = appState.jawabanUser[soal.id] || '-';
+        const benar = jawab === soal.jawabanBenar;
         return `
           <div class="rounded-2xl border ${
-            isBenar
-              ? "border-emerald-300 bg-emerald-50/70"
-              : "border-amber-300 bg-amber-50/70"
+            benar ? 'border-emerald-300 bg-emerald-50/80' : 'border-amber-300 bg-amber-50/80'
           } p-3">
             <div class="mb-1 flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-zamrud-900">
+              <span class="text-xs font-extrabold text-zamrud-950">
                 Soal ${idx + 1}: ${escapeHTML(soal.kategori)}
               </span>
               <span class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
-                isBenar
-                  ? "bg-emerald-600 text-white"
-                  : "bg-amber-500 text-white"
+                benar ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'
               }">
-                ${isBenar ? "✓ Benar" : "✗ Kurang Tepat"}
+                ${benar ? '✓ Benar' : '✗ Kurang Tepat'}
               </span>
             </div>
             <p class="text-xs font-bold text-slate-800">${escapeHTML(soal.pertanyaan)}</p>
             <div class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold">
-              <span class="text-slate-700">Jawabanmu: <strong>${escapeHTML(jawabanKamu)}</strong></span>
+              <span class="text-slate-700">Jawabanmu: <strong>${escapeHTML(jawab)}</strong></span>
               <span class="text-zamrud-800">Kunci: <strong>${escapeHTML(soal.jawabanBenar)} (${escapeHTML(soal.opsi[soal.jawabanBenar])})</strong></span>
             </div>
-            <p class="mt-1.5 rounded-xl bg-white/80 p-2 text-[11px] leading-relaxed text-slate-600">
-              ${escapeHTML(soal.pembahasan)}
-            </p>
+            ${
+              soal.pembahasan
+                ? `<p class="mt-1.5 rounded-xl bg-white/85 p-2 text-[11px] leading-relaxed text-slate-600">${escapeHTML(soal.pembahasan)}</p>`
+                : ''
+            }
           </div>
         `;
-      }).join("");
+      }).join('');
     }
 
-    /**
-     * Merender halaman akhir Nilai (Skor) yang bersih, dengan rincian tersembunyi di balik tombol toggle.
-     */
-    function renderHasil() {
-      const { benar, salah, total, skor } = hitungNilai();
-      const ucapan = getUcapanFASI(skor);
-      const namaPesertaTampil = (namaPesertaInput && namaPesertaInput.value.trim()) || "Peserta FASI";
+    function renderHasilKuis(hasil, terkirimKeSheet, pesanKirim) {
+      const { benar, salah, total, skor } = hasil;
+      const predikat = skor === 100
+        ? 'Mumtaz! Barakallahu fiik!'
+        : skor >= 60
+          ? 'Barakallahu fiik! Hebat!'
+          : 'Tetap Semangat! Barakallahu fiik!';
 
-      appContainer.innerHTML = `
-        <section class="animate-fade-up flex flex-1 flex-col justify-between rounded-3xl border-2 border-emas-400/80 bg-white/95 p-4 sm:p-5 card-fasi">
+      quizDynamicContainer.innerHTML = `
+        <section class="animate-fade-up flex flex-1 flex-col justify-between rounded-3xl border-2 border-emas-400/80 bg-krem-50/95 p-4 sm:p-5 card-fasi">
           <div>
-            <!-- Kartu Skor Utama -->
-            <div class="rounded-2xl bg-gradient-to-br from-zamrud-800 via-zamrud-700 to-zamrud-900 p-4 text-center text-white shadow-sm">
-              <div class="flex flex-wrap items-center justify-center gap-1.5">
-                <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-krem-50">
-                  Hasil Kuis • ${escapeHTML(namaPesertaTampil)}
-                </span>
-              </div>
+            <div class="rounded-2xl bg-gradient-to-br from-zamrud-800 via-zamrud-700 to-zamrud-900 p-4 text-center text-white shadow">
+              <span class="inline-block rounded-full bg-white/15 px-3 py-0.5 text-xs font-bold text-krem-50">
+                ${escapeHTML(appState.selectedPeserta.namaTpa)} (${escapeHTML(appState.selectedPeserta.kodeRegu)})
+              </span>
 
               <div class="my-2 flex items-baseline justify-center gap-1">
-                <span class="font-display text-5xl font-extrabold text-emas-300">${skor}</span>
+                <span class="font-display text-5xl font-bold text-emas-300">${skor}</span>
                 <span class="text-sm font-bold text-emerald-100">/ 100</span>
               </div>
 
@@ -557,78 +1411,479 @@
               </div>
 
               <div class="mt-3 rounded-2xl bg-zamrud-950/35 px-3 py-2 text-left border border-emas-400/25">
-                <p class="font-display text-sm font-bold text-emas-300">${escapeHTML(ucapan.salam)}</p>
-                <p class="mt-0.5 text-xs leading-relaxed text-emerald-50">${escapeHTML(ucapan.deskripsi)}</p>
+                <p class="font-display text-sm font-bold text-emas-300">${escapeHTML(predikat)}</p>
+                <p class="mt-0.5 text-[11px] font-semibold ${terkirimKeSheet ? 'text-emerald-200' : 'text-amber-200'}">
+                  ${escapeHTML(pesanKirim)}
+                </p>
               </div>
             </div>
 
-            <!-- Tombol Toggle Rincian Jawaban (Tersembunyi secara default) -->
             <div class="mt-4">
               <button
                 type="button"
-                id="btn-toggle-rincian"
-                aria-expanded="${state.tampilkanRincian}"
-                class="flex w-full items-center justify-between rounded-2xl border-2 border-zamrud-200 bg-krem-50 px-4 py-3 text-xs sm:text-sm font-extrabold text-zamrud-900 transition hover:border-zamrud-400 hover:bg-zamrud-50/70"
+                id="toggleRincianBtn"
+                class="flex w-full items-center justify-between rounded-2xl border-2 border-zamrud-200 bg-white px-4 py-3 text-xs sm:text-sm font-extrabold text-zamrud-900 hover:border-zamrud-400 transition cursor-pointer"
               >
-                <span>${state.tampilkanRincian ? "Sembunyikan Rincian Jawaban" : "Lihat Rincian Jawaban"}</span>
+                <span>${appState.tampilkanRincian ? 'Sembunyikan Rincian Jawaban' : 'Lihat Rincian Jawaban & Pembahasan'}</span>
                 <span class="rounded-xl bg-zamrud-100 px-2 py-0.5 text-xs font-extrabold text-zamrud-800">
-                  ${state.tampilkanRincian ? "▲ Tutup" : "▼ Buka"}
+                  ${appState.tampilkanRincian ? '▲ Tutup' : '▼ Buka'}
                 </span>
               </button>
 
               ${
-                state.tampilkanRincian
-                  ? `<div id="panel-rincian" class="animate-fade-up mt-3 space-y-2.5">${buatRincianHTML()}</div>`
-                  : ""
+                appState.tampilkanRincian
+                  ? `<div class="animate-fade-up mt-3 space-y-2.5">${buatRincianJawabanHtml()}</div>`
+                  : ''
               }
             </div>
           </div>
 
-          <!-- Tombol Ulangi Kuis -->
           <div class="mt-5 pt-1">
             <button
               type="button"
-              id="btn-ulangi"
-              class="btn-primary-fasi w-full rounded-2xl px-4 py-3.5 text-sm font-extrabold text-white"
+              id="selesaiGantiPesertaBtn"
+              class="btn-primary-fasi w-full rounded-2xl px-4 py-3.5 text-sm font-extrabold text-white cursor-pointer"
             >
-              ↻ Ulangi Kuis
+              Selesai &amp; Kembali ke Awal
             </button>
           </div>
         </section>
       `;
 
-      const btnToggleRincian = document.getElementById("btn-toggle-rincian");
-      if (btnToggleRincian) {
-        btnToggleRincian.addEventListener("click", () => {
-          state.tampilkanRincian = !state.tampilkanRincian;
-          renderHasil();
-        });
-      }
+      document.getElementById('toggleRincianBtn').addEventListener('click', () => {
+        appState.tampilkanRincian = !appState.tampilkanRincian;
+        renderHasilKuis(hasil, terkirimKeSheet, pesanKirim);
+      });
 
-      const btnUlangi = document.getElementById("btn-ulangi");
-      if (btnUlangi) {
-        btnUlangi.addEventListener("click", () => {
-          state.indeksSoal = 0;
-          state.jawabanUser = {};
-          state.selesai = false;
-          state.tampilkanRincian = false;
-          renderSoal();
-          tampilkanPesan("Bismillah, selamat mengerjakan kuis lagi!");
-        });
+      document.getElementById('selesaiGantiPesertaBtn').addEventListener('click', () => {
+        exitPesertaBtn.click();
+      });
+    }
+
+    function formatWaktuSubmit(ts) {
+      if (!ts) return '-';
+      try {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return String(ts);
+        return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch (_) {
+        return String(ts);
       }
     }
 
-    // Inisialisasi aplikasi langsung ke Soal 1 tanpa halaman login
-    try {
-      renderSoal();
-    } catch (error) {
-      console.error("Kesalahan saat memuat kuis:", error);
-      appContainer.innerHTML = `
-        <div class="rounded-2xl border border-red-200 bg-red-50 p-4 text-center text-sm font-bold text-red-700">
-          Maaf, terjadi kendala saat memuat soal. Silakan muat ulang halaman.
-        </div>
+    function playFanfare() {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + idx * 0.12 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.48);
+        });
+      } catch (e) {}
+    }
+
+    function runConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#fbbf24', '#10b981', '#ffffff', '#f59e0b', '#34d399'];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.4,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: Math.random() * 4 + 3,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2
+      }));
+
+      let frame = 0;
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 160) {
+          requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      step();
+    }
+
+    function triggerLengserAnimation(oldChamp, newChamp) {
+      const banner = document.getElementById('takeoverBanner');
+      const bannerText = document.getElementById('takeoverBannerText');
+      const ghostSlot = document.getElementById('dethroneGhostSlot');
+      const rank1Card = document.getElementById('rank1Card');
+
+      bannerText.textContent = `${newChamp.namaTpa} (Skor ${newChamp.skor}) mengambil alih Juara 1!`;
+      banner.classList.remove('hidden', 'animate-banner-pop');
+      void banner.offsetWidth;
+      banner.classList.add('animate-banner-pop');
+
+      const ghost = document.createElement('div');
+      ghost.className = 'w-full rounded-3xl border-4 border-slate-400 bg-gradient-to-b from-slate-100 to-slate-200 p-6 text-center shadow-2xl animate-dethrone';
+      ghost.innerHTML = `
+        <p class="text-xs font-black uppercase tracking-widest text-red-600">Lengser dari Podium 1</p>
+        <h3 class="mt-1 font-display text-2xl font-bold text-slate-700">${escapeHTML(oldChamp.namaTpa)}</h3>
+        <p class="mt-1 text-xs font-bold text-slate-500">${escapeHTML(oldChamp.kodeRegu)} • Skor ${oldChamp.skor}</p>
       `;
+      ghostSlot.innerHTML = '';
+      ghostSlot.appendChild(ghost);
+      setTimeout(() => {
+        ghostSlot.innerHTML = '';
+      }, 950);
+
+      rank1Card.classList.remove('animate-crown-enter');
+      void rank1Card.offsetWidth;
+      rank1Card.classList.add('animate-crown-enter');
+
+      runConfetti();
+      playFanfare();
     }
+
+    function renderPodiumAndTable(shouldAnimateTakeover = false, oldChamp = null) {
+      const list = [...appState.hasilList].sort((a, b) => {
+        if (b.skor !== a.skor) return b.skor - a.skor;
+        return new Date(a.timestamp || 0) - new Date(b.timestamp || 0);
+      });
+
+      const r1 = list[0] || null;
+      const r2 = list[1] || null;
+      const r3 = list[2] || null;
+
+      document.getElementById('rank1Nama').textContent = r1 ? r1.namaTpa : 'Menunggu Hasil Regu...';
+      document.getElementById('rank1Kode').textContent = r1 ? r1.kodeRegu : '-';
+      document.getElementById('rank1Skor').textContent = r1 ? r1.skor : '-';
+      document.getElementById('rank1BenarSalah').textContent = r1 ? `${r1.benar} Benar / ${r1.salah} Salah` : '-';
+      document.getElementById('rank1Waktu').textContent = r1 ? `Submit: ${formatWaktuSubmit(r1.timestamp)}` : '-';
+
+      document.getElementById('rank2Nama').textContent = r2 ? r2.namaTpa : '-';
+      document.getElementById('rank2Kode').textContent = r2 ? r2.kodeRegu : '-';
+      document.getElementById('rank2Skor').textContent = r2 ? r2.skor : '-';
+      document.getElementById('rank2Meta').textContent = r2 ? `${r2.benar}B / ${r2.salah}S` : '-';
+
+      document.getElementById('rank3Nama').textContent = r3 ? r3.namaTpa : '-';
+      document.getElementById('rank3Kode').textContent = r3 ? r3.kodeRegu : '-';
+      document.getElementById('rank3Skor').textContent = r3 ? r3.skor : '-';
+      document.getElementById('rank3Meta').textContent = r3 ? `${r3.benar}B / ${r3.salah}S` : '-';
+
+      if (shouldAnimateTakeover && r1 && oldChamp) {
+        triggerLengserAnimation(oldChamp, r1);
+      }
+
+      const tbody = document.getElementById('hasilTableBody');
+      document.getElementById('totalHasilBadge').textContent = `${list.length} Peserta`;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-xs font-semibold text-slate-500">
+              Belum ada data nilai pada tab sheet "Hasil".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      list.forEach((item, index) => {
+        const rank = index + 1;
+        let rankBadge = `<span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-xs font-extrabold text-slate-700">${rank}</span>`;
+        let rowClass = 'hover:bg-krem-100/70';
+
+        if (rank === 1) {
+          rankBadge = `<span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emas-400 text-sm font-black text-zamrud-950 shadow">👑</span>`;
+          rowClass = 'bg-emas-100/60 hover:bg-emas-100';
+        } else if (rank === 2) {
+          rankBadge = `<span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-300 text-xs font-black text-slate-800">2</span>`;
+        } else if (rank === 3) {
+          rankBadge = `<span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emas-200 text-xs font-black text-emas-600">3</span>`;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = `${rowClass} transition`;
+        tr.innerHTML = `
+          <td class="py-3 px-4 text-center">${rankBadge}</td>
+          <td class="py-3 px-4 font-extrabold text-zamrud-950">${escapeHTML(item.namaTpa)}</td>
+          <td class="py-3 px-4"><span class="rounded bg-white border border-zamrud-200 px-2 py-0.5 text-xs font-bold text-zamrud-800">${escapeHTML(item.kodeRegu)}</span></td>
+          <td class="py-3 px-4 text-center text-xs font-bold text-slate-600">${item.benar}B / ${item.salah}S</td>
+          <td class="py-3 px-4 text-center text-xs font-semibold text-slate-500">${formatWaktuSubmit(item.timestamp)}</td>
+          <td class="py-3 px-5 text-right font-display text-xl font-bold text-zamrud-800">${item.skor}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    juriAuthForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      juriAuthError.classList.add('hidden');
+
+      const pin = juriPinInput.value.trim();
+      if (!pin) {
+        juriAuthError.textContent = 'Masukkan kode akses juri terlebih dahulu.';
+        juriAuthError.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        await apiGet('verifyJuri', { juriPin: pin });
+        appState.juriPin = pin;
+        appState.juriAuthorized = true;
+        syncConfigButtonAccess();
+        juriPinInput.value = '';
+        juriAuthCard.classList.add('hidden');
+        juriContentWrapper.classList.remove('hidden');
+        await loadPesertaFromSheet(false);
+        await loadHasilFromSheet(true);
+        startJuriPolling();
+      } catch (err) {
+        juriAuthError.textContent = err.message || 'Kode akses juri salah.';
+        juriAuthError.classList.remove('hidden');
+      }
+    });
+
+    lockJuriBtn.addEventListener('click', () => {
+      stopJuriPolling();
+      appState.juriAuthorized = false;
+        syncConfigButtonAccess();
+      appState.juriPin = '';
+      appState.hasilList = [];
+      juriContentWrapper.classList.add('hidden');
+      juriAuthCard.classList.remove('hidden');
+      showToast('Dashboard Juri dikunci.');
+    });
+
+    resetTpaBtn.addEventListener('click', async () => {
+      const targetTpa = resetTpaSelect.value;
+      if (!targetTpa) {
+        showToast('Pilih TPA/TPQ yang akan direset.');
+        return;
+      }
+      try {
+        await apiPost({
+          action: 'resetLoginTpa',
+          juriPin: appState.juriPin,
+          namaTpa: targetTpa
+        });
+        if (appState.loggedInTpa && appState.loggedInTpa.toLowerCase() === targetTpa.toLowerCase()) {
+          localStorage.removeItem(STORAGE_LOGGED_TPA_KEY);
+          appState.loggedInTpa = '';
+        }
+        await loadPesertaFromSheet(false);
+        showToast(`Status login ${targetTpa} berhasil direset.`);
+      } catch (err) {
+        showToast(`Gagal reset: ${err.message}`);
+      }
+    });
+
+    async function loadHasilFromSheet(isManualRefresh = false) {
+      if (!appState.juriAuthorized || !appState.juriPin) {
+        juriAuthCard.classList.remove('hidden');
+        juriContentWrapper.classList.add('hidden');
+        return;
+      }
+
+      if (!appState.webAppUrl) {
+        juriErrorText.textContent = 'URL Google Apps Script Web App belum diatur.';
+        juriErrorBox.classList.remove('hidden');
+        renderPodiumAndTable(false);
+        return;
+      }
+
+      try {
+        const data = await apiGet('getHasil', { juriPin: appState.juriPin });
+        juriErrorBox.classList.add('hidden');
+        setConnectionBadge('connected', 'Sheet Terhubung (Juri)');
+
+        const sortedNew = Array.isArray(data)
+          ? data.map(item => ({
+              timestamp: item.timestamp || '',
+              namaTpa: String(item.namaTpa || '').trim(),
+              kodeRegu: String(item.kodeRegu || '').trim().toUpperCase(),
+              skor: Number(item.skor || 0),
+              benar: Number(item.benar || 0),
+              salah: Number(item.salah || 0),
+              total: Number(item.total || 0)
+            })).sort((a, b) => {
+              if (b.skor !== a.skor) return b.skor - a.skor;
+              return new Date(a.timestamp || 0) - new Date(b.timestamp || 0);
+            })
+          : [];
+
+        const oldChamp = appState.previousChampion;
+        const newChamp = sortedNew[0] || null;
+        const isTakeover = Boolean(
+          oldChamp &&
+          newChamp &&
+          newChamp.namaTpa !== oldChamp.namaTpa &&
+          newChamp.skor > oldChamp.skor
+        );
+
+        appState.hasilList = sortedNew;
+        appState.previousChampion = newChamp ? { ...newChamp } : null;
+
+        renderPodiumAndTable(isTakeover, oldChamp);
+        lastPollLabel.textContent = `Update: ${new Date().toLocaleTimeString('id-ID')}`;
+
+        if (isManualRefresh) {
+          showToast('Data peringkat diperbarui dari tab Hasil.');
+        }
+      } catch (err) {
+        appState.juriAuthorized = false;
+         syncConfigButtonAccess(); 
+        appState.juriPin = '';
+        juriContentWrapper.classList.add('hidden');
+        juriAuthCard.classList.remove('hidden');
+        juriAuthError.textContent = err.message || 'Sesi juri berakhir atau kode salah.';
+        juriAuthError.classList.remove('hidden');
+      }
+    }
+
+    function switchMode(targetMode) {
+      appState.mode = targetMode;
+
+      if (targetMode === 'juri') {
+        pesertaSection.classList.add('hidden');
+        juriSection.classList.remove('hidden');
+
+        navJuriBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-gradient-to-r from-emas-400 to-emas-500 text-zamrud-950 shadow cursor-pointer';
+        navPesertaBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-emerald-100 hover:bg-zamrud-800 cursor-pointer';
+
+        if (appState.juriAuthorized) {
+          juriAuthCard.classList.add('hidden');
+          juriContentWrapper.classList.remove('hidden');
+          loadPesertaFromSheet(false);
+          loadHasilFromSheet(false);
+          startJuriPolling();
+        } else {
+          juriContentWrapper.classList.add('hidden');
+          juriAuthCard.classList.remove('hidden');
+        }
+      } else {
+        stopJuriPolling();
+        juriSection.classList.add('hidden');
+        pesertaSection.classList.remove('hidden');
+
+        navPesertaBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 bg-gradient-to-r from-emas-400 to-emas-500 text-zamrud-950 shadow cursor-pointer';
+        navJuriBtn.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 text-emerald-100 hover:bg-zamrud-800 cursor-pointer';
+
+        loadPesertaFromSheet(false);
+      }
+    }
+
+    function startJuriPolling() {
+      stopJuriPolling();
+      appState.pollTimer = setInterval(() => {
+        if (appState.mode === 'juri' && appState.juriAuthorized && appState.webAppUrl) {
+          loadHasilFromSheet(false);
+        }
+      }, POLLING_INTERVAL_MS);
+    }
+
+    function stopJuriPolling() {
+      if (appState.pollTimer) {
+        clearInterval(appState.pollTimer);
+        appState.pollTimer = null;
+      }
+    }
+
+    navPesertaBtn.addEventListener('click', () => switchMode('peserta'));
+    navJuriBtn.addEventListener('click', () => switchMode('juri'));
+
+    toggleSoundBtn.addEventListener('click', () => {
+      appState.soundEnabled = !appState.soundEnabled;
+      soundIcon.textContent = appState.soundEnabled ? '🔊' : '🔇';
+      soundLabel.textContent = appState.soundEnabled ? 'Suara ON' : 'Suara OFF';
+    });
+
+    refreshHasilBtn.addEventListener('click', () => loadHasilFromSheet(true));
+
+    function openConfigModal() {
+      webAppUrlInput.value = appState.webAppUrl;
+      configModal.classList.remove('hidden');
+      webAppUrlInput.focus();
+    }
+
+    function closeConfigModal() {
+      configModal.classList.add('hidden');
+    }
+
+    openConfigModalBtn.addEventListener('click', openConfigModal);
+    bannerOpenConfigBtn.addEventListener('click', openConfigModal);
+    closeConfigModalBtn.addEventListener('click', closeConfigModal);
+    configModal.addEventListener('click', (e) => {
+      if (e.target === configModal) closeConfigModal();
+    });
+
+    saveWebAppUrlBtn.addEventListener('click', async () => {
+      const url = webAppUrlInput.value.trim();
+      if (!url) {
+        showToast('Masukkan URL Google Apps Script Web App terlebih dahulu.');
+        return;
+      }
+      appState.webAppUrl = url;
+      localStorage.setItem(STORAGE_URL_KEY, url);
+      closeConfigModal();
+      showToast('URL Web App disimpan. Memuat data dari Sheet...');
+
+      await loadPesertaFromSheet(false);
+      if (appState.mode === 'juri' && appState.juriAuthorized) {
+        await loadHasilFromSheet(false);
+      }
+    });
+
+    clearWebAppUrlBtn.addEventListener('click', () => {
+      appState.webAppUrl = '';
+      appState.pesertaList = [];
+      appState.hasilList = [];
+      appState.previousChampion = null;
+      appState.juriAuthorized = false;
+      appState.juriPin = '';
+      localStorage.removeItem(STORAGE_URL_KEY);
+      webAppUrlInput.value = '';
+      selectedNamaTpa.value = '';
+      tpaSearchInput.value = '';
+      renderTpaDropdown('');
+      populateResetDropdown();
+      renderPodiumAndTable(false);
+      updateMissingUrlBanner();
+      closeConfigModal();
+      showToast('URL Web App dihapus.');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        syncConfigButtonAccess();
+updateMissingUrlBanner();
+loadPesertaFromSheet(false);
+     
+    });
   </script>
 </body>
 </html>
